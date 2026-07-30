@@ -1,0 +1,16 @@
+{
+  "name": "Feiyang Ying",
+  "short_name": "FY",
+  "description": "Research and engineering portfolio of Feiyang Ying.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

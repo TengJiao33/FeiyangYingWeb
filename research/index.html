@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Selected research by Feiyang Ying on semantic modeling, representation debiasing, and reliable language-model systems."
+    />
+    <meta name="theme-color" content="#f2f3f4" />
+    <title>Research — Feiyang Ying</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/app.js" defer></script>
+  </head>
+  <body data-page="research">
+    <div class="cursor-tracker" data-cursor aria-hidden="true">
+      <span data-cursor-label></span>
+    </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <aside class="folio-rail" aria-hidden="true">
+      <span class="folio-name">FEIYANG YING / 应飞扬</span>
+      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
+    </aside>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="identity" href="../" data-language-link data-magnetic data-cursor-text="INDEX">
+          <strong>FY—A</strong>
+          <span data-copy="header.note">Personal research archive</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
+            <span>00</span><b data-copy="nav.home">Index</b>
+          </a>
+          <a href="./" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
+            <span>01</span><b data-copy="nav.research">Research</b>
+          </a>
+          <a href="../projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
+            <span>02</span><b data-copy="nav.projects">Projects</b>
+          </a>
+        </nav>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <span>/</span>
+          <button type="button" data-language="cn" aria-pressed="false">CN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-title editorial-shell">
+        <span class="page-title-number" aria-hidden="true">01</span>
+        <div data-reveal>
+          <p class="section-code" data-copy="research.kicker">Research archive / 01</p>
+          <h1 data-copy="research.title">Selected research.</h1>
+        </div>
+        <div class="page-title-copy" data-reveal>
+          <p data-copy="research.intro">
+            I study how text becomes representation, how unwanted signals enter that representation, and how
+            an intervention changes the decisions built on top.
+          </p>
+          <span data-copy="research.thread">
+            Semantic modeling · Representation analysis · LLM reliability
+          </span>
+        </div>
+      </section>
+
+      <section class="research-archive editorial-shell">
+        <article class="research-article" data-reveal data-cursor-text="R—01">
+          <header>
+            <span class="article-number">R—01</span>
+            <div>
+              <strong data-copy="research.oneStatus">Minor revision</strong>
+              <p data-copy="research.oneMeta">First author · IPM · 2026</p>
+            </div>
+          </header>
+          <div class="article-body">
+            <h2 class="latin-title">
+              Prospect trade-off comparison framework: Mining online reviews for consumer decision support
+            </h2>
+            <p class="publication-authors">
+              <strong>Feiyang Ying</strong><sup>1</sup>, Honggang Peng<sup>2,*</sup>,
+              Jianqiang Wang<sup>3</sup>, Xiaokang Wang<sup>4</sup>
+            </p>
+            <p data-copy="research.oneBody">
+              Online reviews rarely express one clean preference. This work extracts
+              aspect–opinion–sentiment structures with a QLoRA-adapted Qwen model, maps sentiment into a
+              continuous space, and models compensatory consumer trade-offs for decision support.
+            </p>
+            <ul class="method-line" aria-label="Methods and data">
+              <li>16,014 reviews</li>
+              <li>9 electric vehicles</li>
+              <li>3 platforms</li>
+              <li>QLoRA</li>
+              <li>Qwen-14B</li>
+            </ul>
+          </div>
+          <aside>
+            <span>Data</span>
+            <strong>16,014 reviews / 3 platforms</strong>
+            <span>Methods</span>
+            <strong>QLoRA · SiNet · PTOC</strong>
+          </aside>
+        </article>
+
+        <article class="research-article" data-reveal data-cursor-text="R—02">
+          <header>
+            <span class="article-number">R—02</span>
+            <div>
+              <strong data-copy="research.twoStatus">Under review</strong>
+              <p data-copy="research.twoMeta">First author · AEI · 2026</p>
+            </div>
+          </header>
+          <div class="article-body">
+            <h2 class="latin-title">
+              Mining cross-platform online reviews for consumer decision support: A representation-debiased
+              SAGE-TODIM framework
+            </h2>
+            <p class="publication-authors">
+              <strong>Feiyang Ying</strong><sup>1</sup>, Bo Deng<sup>1</sup>, Jiahui Liu<sup>2</sup>,
+              Xianghui Lyu<sup>2</sup>, Honggang Peng<sup>2,*</sup>, Jianqiang Wang<sup>3</sup>,
+              Xiaokang Wang<sup>4</sup>
+            </p>
+            <p data-copy="research.twoBody">
+              Platform bias is often handled after text has already been compressed into scalar scores. This
+              work probes representation-level platform signals, removes their linear directions with LEACE,
+              and aligns cross-platform semantics before ranking.
+            </p>
+            <ul class="method-line" aria-label="Methods and data">
+              <li>48,027 reviews</li>
+              <li>10 products</li>
+              <li>3 platforms</li>
+              <li>DeBERTa-v3</li>
+              <li>LEACE</li>
+              <li>SAGE-TODIM</li>
+            </ul>
+          </div>
+          <aside>
+            <span>Data</span>
+            <strong>48,027 reviews / 3 platforms</strong>
+            <span>Methods</span>
+            <strong>DeBERTa · LEACE · SAGE-TODIM</strong>
+          </aside>
+        </article>
+
+        <article class="research-article" data-reveal data-cursor-text="R—03">
+          <header>
+            <span class="article-number">R—03</span>
+            <div>
+              <strong data-copy="research.threeStatus">Ongoing</strong>
+              <p data-copy="research.threeMeta">National undergraduate innovation project</p>
+            </div>
+          </header>
+          <div class="article-body">
+            <h2 data-copy="research.threeTitle">
+              Data-driven decision support from cross-platform online reviews
+            </h2>
+            <p data-copy="research.threeBody">
+              I lead a project connecting the two research lines above: extracting decision-relevant meaning
+              from real reviews, then making representations more comparable across platforms.
+            </p>
+            <ul class="method-line" aria-label="Project facts">
+              <li data-copy="common.projectLead">Project lead</li>
+              <li>2025—2026</li>
+              <li>NLP × decision science</li>
+            </ul>
+          </div>
+          <aside>
+            <span>Role</span>
+            <strong>Project lead</strong>
+            <span>Period</span>
+            <strong>2025.12—2026.12</strong>
+          </aside>
+        </article>
+      </section>
+
+      <section class="question-section">
+        <div class="editorial-shell">
+          <header class="question-intro" data-reveal>
+            <p class="section-code" data-copy="research.questionsKicker">Current research interests</p>
+            <h2 data-copy="research.questionsTitle">Directions I am actively developing.</h2>
+            <p data-copy="research.questionsNote">
+              These topics extend my existing work in semantic modeling, representation intervention, and
+              open-source LLM tooling.
+            </p>
+          </header>
+          <div class="question-list">
+            <article data-reveal>
+              <span>Q—01</span>
+              <h3 data-copy="research.qOne">Representation analysis</h3>
+              <p data-copy="research.qOneBody">
+                Probe representations for platform, sentiment, and task signals; then measure what remains
+                after a controlled intervention.
+              </p>
+            </article>
+            <article data-reveal>
+              <span>Q—02</span>
+              <h3 data-copy="research.qTwo">Model editing & evaluation</h3>
+              <p data-copy="research.qTwoBody">
+                Evaluate knowledge edits for efficacy, locality, robustness, and consistency across devices
+                and model implementations.
+              </p>
+            </article>
+            <article data-reveal>
+              <span>Q—03</span>
+              <h3 data-copy="research.qThree">Reliable agent systems</h3>
+              <p data-copy="research.qThreeBody">
+                Test whether exchanged information improves receiver-conditioned reasoning under matched
+                budgets and explicit controls.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="public-note editorial-shell" data-reveal>
+        <div>
+          <p class="section-code" data-copy="common.publicLinks">Public links</p>
+          <h2 data-copy="research.publicTitle">
+            Manuscript links will appear when public versions are ready.
+          </h2>
+        </div>
+        <div>
+          <p data-copy="research.publicBody">
+            Status labels describe the current process; they do not imply acceptance. Code and preprints will
+            be linked only when they are ready for public use.
+          </p>
+          <a
+            href="https://github.com/TengJiao33"
+            target="_blank"
+            rel="noreferrer"
+            data-magnetic
+            data-cursor-text="OPEN"
+          >
+            <span data-copy="common.github">GitHub</span><i>↗</i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="editorial-shell footer-inner">
+        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
+        <p data-copy="footer.note">Questions, evidence, systems.</p>
+        <a
+          href="https://github.com/TengJiao33"
+          target="_blank"
+          rel="noreferrer"
+          data-cursor-text="OPEN"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The personal research archive of Feiyang Ying, an undergraduate researcher working on language-model representations, evaluation, and reliable AI systems."
+    />
+    <meta name="theme-color" content="#f2f3f4" />
+    <title>Feiyang Ying — Research Archive</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body data-page="home">
+    <div class="cursor-tracker" data-cursor aria-hidden="true">
+      <span data-cursor-label></span>
+    </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <aside class="folio-rail" aria-hidden="true">
+      <span class="folio-name">FEIYANG YING / 应飞扬</span>
+      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
+    </aside>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="identity" href="./" data-language-link data-magnetic data-cursor-text="INDEX">
+          <strong>FY—A</strong>
+          <span data-copy="header.note">Personal research archive</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="./" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
+            <span>00</span><b data-copy="nav.home">Index</b>
+          </a>
+          <a href="./research/" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
+            <span>01</span><b data-copy="nav.research">Research</b>
+          </a>
+          <a href="./projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
+            <span>02</span><b data-copy="nav.projects">Projects</b>
+          </a>
+        </nav>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <span>/</span>
+          <button type="button" data-language="cn" aria-pressed="false">CN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero editorial-shell">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-intro-heading">
+            <figure class="hero-avatar">
+              <img
+                src="./assets/profile/avatar-bear.jpg"
+                alt="Feiyang Ying's bear avatar"
+                width="640"
+                height="640"
+              />
+            </figure>
+            <div>
+              <p class="hero-greeting" data-copy="home.greeting">Hi,</p>
+              <h1 class="hero-lead" data-copy="home.introTitle">I'm Feiyang.</h1>
+            </div>
+          </div>
+          <div class="hero-biography">
+            <p class="hero-origin" data-copy="home.bioOne">
+              I am from Danyang, Jiangsu, China, and I study computing and AI.
+            </p>
+            <p class="hero-research-fields" data-copy-rich="home.bioFields">
+              My interests currently sit around
+              <span class="research-term term-blue">Natural Language Processing</span>,
+              <span class="research-term term-teal">Large Language Models</span>,
+              <span class="research-term term-plum">Model Behavior &amp; Evaluation</span>, and
+              <span class="research-term term-blue">Reliable AI Systems</span>.
+            </p>
+            <p class="hero-research-detail" data-copy="home.bioResearch">
+              Across these areas, I keep returning to a few questions: how models use context, knowledge, and
+              feedback; where their capabilities come from; and how those capabilities change across tasks and
+              settings.
+            </p>
+            <p class="hero-closing" data-copy="home.bioTwo">
+              I hope to grow into a researcher and developer with both judgment and the ability to build—someone
+              who can recognize questions worth pursuing and work through them carefully in research and code.
+              Outside research, my interests are many and varied. I am always happy to connect.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-code" data-reveal>
+          <div class="terminal-window" aria-label="Computational profile terminal">
+            <div class="terminal-bar">
+              <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>feiyang — zsh</span>
+            </div>
+            <div class="terminal-body">
+              <p class="terminal-command">
+                <strong>visitor@feiyang.dev:~$</strong> <span data-terminal-command>whoami</span>
+              </p>
+              <div class="terminal-output" data-terminal-output aria-live="polite">
+                <p><span>Name</span><i>:</i><strong>Feiyang Ying</strong></p>
+                <p><span>Role</span><i>:</i>Data Science Researcher</p>
+                <p><span>Code</span><i>:</i>Python / C++ / TypeScript</p>
+                <p><span>Stack</span><i>:</i>PyTorch / Transformers / PEFT</p>
+                <p><span>Focus</span><i>:</i><strong>NLP × Reliable Systems</strong></p>
+                <p><span>Build</span><i>:</i>02 papers / 06 merged PRs</p>
+              </div>
+              <form class="terminal-command terminal-command-last" data-terminal-form>
+                <label for="terminal-input">visitor@feiyang.dev:~$</label>
+                <input
+                  id="terminal-input"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Enter a terminal command"
+                  data-terminal-input
+                />
+              </form>
+              <p class="terminal-hint">
+                Try:
+                <button type="button" data-terminal-shortcut="help">help</button>
+                <button type="button" data-terminal-shortcut="stack">stack</button>
+                <button type="button" data-terminal-shortcut="research">research</button>
+              </p>
+            </div>
+          </div>
+          <div class="contact-labels" aria-label="Contact methods">
+            <a
+              class="paper-label contact-github"
+              href="https://github.com/TengJiao33"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub: TengJiao33"
+              data-tooltip="GitHub · TengJiao33"
+              data-cursor-text="OPEN"
+            >
+              <img src="./assets/icons/github.svg" alt="" width="34" height="34" />
+            </a>
+            <a
+              class="paper-label contact-gmail"
+              href="mailto:feiyangying03@gmail.com"
+              aria-label="Email: feiyangying03@gmail.com"
+              data-tooltip="Gmail · feiyangying03@gmail.com"
+              data-cursor-text="MAIL"
+            >
+              <img
+                src="./assets/icons/gmail-official.svg"
+                alt=""
+                width="34"
+                height="34"
+              />
+            </a>
+            <a
+              class="paper-label contact-netease"
+              href="mailto:yingfeiyang0512@163.com"
+              aria-label="163 Mail: yingfeiyang0512@163.com"
+              data-tooltip="163 Mail · yingfeiyang0512@163.com"
+              data-cursor-text="MAIL"
+            >
+              <img src="./assets/icons/163-mail-official.png" alt="" width="141" height="30" />
+            </a>
+            <button
+              class="paper-label contact-qq"
+              type="button"
+              aria-label="QQ: 2243347596. Click to copy."
+              data-copy-contact="2243347596"
+              data-tooltip="QQ · 2243347596"
+              data-cursor-text="COPY"
+            >
+              <img src="./assets/icons/qq.svg" alt="" width="34" height="34" />
+            </button>
+            <button
+              class="paper-label contact-wechat"
+              type="button"
+              aria-label="WeChat: yfyang0512. Click to copy."
+              data-copy-contact="yfyang0512"
+              data-tooltip="WeChat · yfyang0512"
+              data-cursor-text="COPY"
+            >
+              <img src="./assets/icons/wechat.svg" alt="" width="34" height="34" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="evidence-ledger editorial-shell" data-reveal>
+        <header>
+          <p class="section-code" data-copy="home.ledgerTitle">Index of evidence</p>
+          <p data-copy="home.ledgerNote">A public summary of the current record.</p>
+        </header>
+        <dl>
+          <div>
+            <dt>01</dt>
+            <dd>
+              <span data-copy="home.ledgerOne">Manuscripts</span>
+              <strong data-copy="home.ledgerOneValue">02 / first author</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>02</dt>
+            <dd>
+              <span data-copy="home.ledgerTwo">Open source</span>
+              <strong data-copy="home.ledgerTwoValue">EasyEdit contributor</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>03</dt>
+            <dd>
+              <span data-copy="home.ledgerThree">Study</span>
+              <strong data-copy="home.ledgerThreeValue">Data Science</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>04</dt>
+            <dd>
+              <span data-copy="home.ledgerFour">Rank</span>
+              <strong data-copy="home.ledgerFourValue">03 / 67</strong>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="archive-section publication-section editorial-shell">
+        <header class="section-intro" data-reveal>
+          <div class="section-label">
+            <p class="section-code">01 / Publications & research</p>
+            <ul class="section-facts">
+              <li>02 first-author manuscripts</li>
+              <li>64,041 reviews in total</li>
+              <li>National project</li>
+            </ul>
+          </div>
+          <h2 class="latin-title">Recent publications and ongoing research.</h2>
+          <p>
+            Both manuscripts grew from a national undergraduate project on decision support from
+            cross-platform online reviews. The first models fine-grained consumer trade-offs; the second
+            intervenes at the representation level before ranking.
+          </p>
+        </header>
+
+        <div class="work-list">
+          <article class="publication-row" data-reveal>
+            <a
+              class="publication-visual"
+              href="./assets/publications/ptoc-framework.png"
+              target="_blank"
+              rel="noopener"
+              data-cursor-text="VIEW"
+              aria-label="Open the full PTOC framework figure"
+            >
+              <span class="publication-index">R—01 / FIG. 02</span>
+              <span class="publication-image-frame publication-image-frame-wide">
+                <img
+                  src="./assets/publications/ptoc-framework.png"
+                  alt="Five-module PTOC consumer decision-support framework"
+                  width="1156"
+                  height="747"
+                  loading="lazy"
+                />
+              </span>
+              <span class="publication-figure-caption">PTOC framework overview</span>
+            </a>
+            <div class="publication-copy">
+              <h3 class="latin-title">
+                Prospect trade-off comparison framework: Mining online reviews for consumer decision support
+              </h3>
+              <p class="publication-authors">
+                <strong>Feiyang Ying</strong><sup>1</sup>, Honggang Peng<sup>2,*</sup>,
+                Jianqiang Wang<sup>3</sup>, Xiaokang Wang<sup>4</sup>
+              </p>
+              <div class="publication-venue">
+                <span>Journal / 01</span>
+                <strong>Information Processing &amp; Management</strong>
+                <small>IPM · Minor revision</small>
+              </div>
+              <div class="publication-actions">
+                <a href="./research/" data-language-link>
+                  <span>Research details</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="./assets/publications/ptoc-framework.png" target="_blank" rel="noopener">
+                  <span>View figure</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="publication-row" data-reveal>
+            <a
+              class="publication-visual"
+              href="./assets/publications/cross-platform-framework.png"
+              target="_blank"
+              rel="noopener"
+              data-cursor-text="VIEW"
+              aria-label="Open the full cross-platform product ranking framework figure"
+            >
+              <span class="publication-index">R—02 / FIG. 01</span>
+              <span class="publication-image-frame publication-image-frame-tall">
+                <img
+                  src="./assets/publications/cross-platform-framework.png"
+                  alt="Five-stage cross-platform product ranking framework"
+                  width="1518"
+                  height="1323"
+                  loading="lazy"
+                />
+              </span>
+              <span class="publication-figure-caption">Cross-platform ranking framework</span>
+            </a>
+            <div class="publication-copy">
+              <h3 class="latin-title">
+                Mining cross-platform online reviews for consumer decision support: A representation-debiased
+                SAGE-TODIM framework
+              </h3>
+              <p class="publication-authors">
+                <strong>Feiyang Ying</strong><sup>1</sup>, Bo Deng<sup>1</sup>, Jiahui Liu<sup>2</sup>,
+                Xianghui Lyu<sup>2</sup>, Honggang Peng<sup>2,*</sup>, Jianqiang Wang<sup>3</sup>,
+                Xiaokang Wang<sup>4</sup>
+              </p>
+              <div class="publication-venue">
+                <span>Journal / 02</span>
+                <strong>Advanced Engineering Informatics</strong>
+                <small>AEI · Under review</small>
+              </div>
+              <div class="publication-actions">
+                <a href="./research/" data-language-link>
+                  <span>Research details</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="./assets/publications/cross-platform-framework.png" target="_blank" rel="noopener">
+                  <span>View figure</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="archive-section open-source-section editorial-shell">
+        <header class="section-intro" data-reveal>
+          <div class="section-label">
+            <p class="section-code" data-copy="home.openSourceKicker">02 / Open-source experience</p>
+            <ul class="section-facts">
+              <li data-copy="home.openSourceFactOne">Remote RA · ZJUNLP</li>
+              <li data-copy="home.openSourceFactTwo">06 merged pull requests</li>
+              <li data-copy="home.openSourceFactThree">Since May 2026</li>
+            </ul>
+          </div>
+          <h2 data-copy="home.openSourceTitle">EasyEdit upstream contributions.</h2>
+          <p data-copy="home.openSourceIntro">
+            Since May 2026, I have worked remotely with ZJUNLP on EasyEdit. The work began with compatibility
+            testing and expanded to code fixes, multi-GPU support, method integration, regression tests, and
+            pull-request review.
+          </p>
+        </header>
+        <div class="contribution-ledger">
+          <article data-reveal>
+            <span>OS—01</span>
+            <h3 data-copy="home.osOneTitle">Six merged pull requests</h3>
+            <p data-copy="home.osOneBody">
+              PRs #671, #674, #677, #679, #681, and #703 cover Qwen / Transformers compatibility,
+              documentation, parameter normalization, multi-device editing, and multi-GPU fixes.
+            </p>
+          </article>
+          <article data-reveal>
+            <span>OS—02</span>
+            <h3 data-copy="home.osTwoTitle">Multi-GPU editing</h3>
+            <p data-copy="home.osTwoBody">
+              PR #681 added multi-device hook editing and passed a 26/26 dual-GPU test matrix plus 3/3 PMET
+              boundary tests.
+            </p>
+          </article>
+          <article data-reveal>
+            <span>OS—03</span>
+            <h3 data-copy="home.osThreeTitle">Method-level verification</h3>
+            <p data-copy="home.osThreeBody">
+              PR #703 fixed GRACE, WISE, and ULTRAEDIT multi-GPU paths; 6/6 targeted tests and 12/12 full tests
+              passed.
+            </p>
+          </article>
+        </div>
+        <p class="section-tail" data-reveal>
+          <a
+            href="https://github.com/zjunlp/EasyEdit"
+            target="_blank"
+            rel="noreferrer"
+            data-magnetic
+            data-cursor-text="OPEN"
+          >
+            <span data-copy="common.repository">Repository</span><i>↗</i>
+          </a>
+        </p>
+      </section>
+
+      <section class="archive-section projects-preview editorial-shell">
+        <header class="section-intro section-intro-offset" data-reveal>
+          <div class="section-label">
+            <p class="section-code" data-copy="home.projectsKicker">03 / Engineering projects</p>
+            <ul class="section-facts">
+              <li data-copy="home.projectsFactOne">04 selected repositories</li>
+              <li data-copy="home.projectsFactTwo">Web · AI · Data</li>
+              <li data-copy="home.projectsFactThree">Public source code</li>
+            </ul>
+          </div>
+          <h2 data-copy="home.projectsTitle">Selected engineering projects.</h2>
+          <p data-copy="home.projectsIntro">
+            These projects cover interactive visualization, literature tracking, agent tooling, and data
+            collection. Each entry links to a public repository.
+          </p>
+        </header>
+
+        <div class="project-index">
+          <a
+            href="https://github.com/zjunlp/EasyEdit"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+            data-cursor-text="OPEN"
+          >
+            <span>01</span>
+            <h3 class="latin-title">EasyEdit</h3>
+            <p data-copy="home.easyeditType">Open-source contribution</p>
+            <small data-copy="home.easyeditBody">
+              Upstream work on model compatibility, multi-GPU execution, editing methods, and regression tests
+              for an LLM knowledge-editing framework.
+            </small>
+            <i>↗</i>
+          </a>
+          <a
+            href="https://github.com/TengJiao33/AetherWeave"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+            data-cursor-text="OPEN"
+          >
+            <span>02</span>
+            <h3 class="latin-title">AetherWeave</h3>
+            <p data-copy="home.aetherType">Interactive system</p>
+            <small data-copy="home.aetherBody">
+              A real-time 3D digital-twin engine for coordinating more than 500 simulated drones.
+            </small>
+            <i>↗</i>
+          </a>
+          <a
+            href="https://github.com/TengJiao33/ArXiv_Daily_Digest"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+            data-cursor-text="OPEN"
+          >
+            <span>03</span>
+            <h3 class="latin-title">ArXiv Daily Digest</h3>
+            <p data-copy="home.digestType">Research workflow</p>
+            <small data-copy="home.digestBody">
+              An automated system for tracking, enriching, and summarizing papers around focused research
+              directions.
+            </small>
+            <i>↗</i>
+          </a>
+          <a
+            href="https://github.com/TengJiao33/SkillOps"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal
+            data-cursor-text="OPEN"
+          >
+            <span>04</span>
+            <h3 class="latin-title">SkillOps</h3>
+            <p data-copy="home.skillopsType">Agent tooling</p>
+            <small data-copy="home.skillopsBody">
+              A local-first workbench for authoring, evaluating, versioning, and hardening agent skills.
+            </small>
+            <i>↗</i>
+          </a>
+        </div>
+
+        <p class="section-tail" data-reveal>
+          <a href="./projects/" data-language-link data-magnetic data-cursor-text="VIEW">
+            <span data-copy="common.view">View projects</span><i>↗</i>
+          </a>
+        </p>
+      </section>
+
+      <section class="background-section editorial-shell">
+        <header data-reveal>
+          <p class="section-code" data-copy="home.backgroundKicker">04 / Education & awards</p>
+          <h2 data-copy="home.backgroundTitle">Education, awards, and language scores.</h2>
+        </header>
+        <div class="background-columns">
+          <section data-reveal>
+            <h3 data-copy="home.education">Education</h3>
+            <dl>
+              <div>
+                <dt>2024—</dt>
+                <dd><strong>Chongqing University</strong></dd>
+              </div>
+              <div>
+                <dt>Major</dt>
+                <dd>
+                  <strong data-copy="home.degree">Data Science & Big Data Technology</strong>
+                  <span data-copy="home.school">School of Big Data & Software Engineering</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Record</dt>
+                <dd>
+                  <strong data-copy="home.gpa">GPA 3.7897 / 4.0</strong>
+                  <span data-copy="home.rank">Recalculated rank 3 / 67</span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <section data-reveal>
+            <h3 data-copy="home.honors">Selected honors</h3>
+            <ol class="honor-list">
+              <li><span>2025</span><strong data-copy="home.honorOne">National Scholarship</strong></li>
+              <li>
+                <span>2025</span>
+                <strong data-copy="home.honorFour">Chongqing University First-Class Scholarship</strong>
+              </li>
+              <li>
+                <span>2025</span>
+                <strong data-copy="home.honorTwo">National English Competition · First Prize</strong>
+              </li>
+              <li>
+                <span>2026</span>
+                <strong data-copy="home.honorThree">
+                  Chinese Collegiate Computing Competition · First Prize
+                </strong>
+              </li>
+              <li>
+                <span>2025</span>
+                <strong data-copy="home.languageScore">CET-4 645 · CET-6 527</strong>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="manifesto" data-reveal>
+        <div class="editorial-shell manifesto-inner">
+          <p class="section-code" data-copy="home.manifestoKicker">Currently / Jul 2026</p>
+          <blockquote data-copy="home.manifesto">
+            Revising the IPM manuscript, continuing EasyEdit upstream work, and extending representation-level
+            methods toward language-model evaluation.
+          </blockquote>
+          <p data-copy="home.manifestoNote">
+            Research interests: representation analysis, model editing, LLM evaluation, and reliable agent
+            communication.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="editorial-shell footer-inner">
+        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
+        <p data-copy="footer.note">Questions, evidence, systems.</p>
+        <a
+          href="https://github.com/TengJiao33"
+          target="_blank"
+          rel="noreferrer"
+          data-cursor-text="OPEN"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
