@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Open-source and engineering projects by Feiyang Ying, including EasyEdit, AetherWeave, and research workflow tools."
+      content="Engineering and research systems by Feiyang Ying, including AetherWeave, ArXiv Daily Digest, and local agent tooling."
     />
     <meta name="theme-color" content="#f2f3f4" />
     <title>Projects — Feiyang Ying</title>
@@ -34,10 +34,14 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="identity" href="../" data-language-link data-magnetic data-cursor-text="INDEX">
-          <strong>FY—A</strong>
-          <span data-copy="header.note">Personal research archive</span>
-        </a>
+        <div class="header-language-control">
+          <span>LANGUAGE / 语言</span>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <span>/</span>
+            <button type="button" data-language="cn" aria-pressed="false">CN</button>
+          </div>
+        </div>
         <nav class="primary-nav" aria-label="Primary navigation">
           <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
             <span>00</span><b data-copy="nav.home">Index</b>
@@ -48,12 +52,10 @@
           <a href="./" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
             <span>02</span><b data-copy="nav.projects">Projects</b>
           </a>
+          <a href="../notes/" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
+            <span>03</span><b data-copy="nav.notes">Notes</b>
+          </a>
         </nav>
-        <div class="language-switch" role="group" aria-label="Language">
-          <button type="button" data-language="en" aria-pressed="true">EN</button>
-          <span>/</span>
-          <button type="button" data-language="cn" aria-pressed="false">CN</button>
-        </div>
       </div>
     </header>
 
@@ -66,39 +68,14 @@
         </div>
         <div class="page-title-copy" data-reveal>
           <p data-copy="projects.intro">
-            Open-source contributions, research tools, and interactive systems. I care about explicit
-            assumptions, repeatable tests, and engineering that makes failure visible.
+            Research tools, data systems, and interactive projects. I care about explicit assumptions,
+            repeatable tests, and engineering that makes failure visible.
           </p>
-          <span data-copy="projects.thread">Open source · Research tooling · Interactive systems</span>
+          <span data-copy="projects.thread">Research tooling · Data systems · Interactive systems</span>
         </div>
       </section>
 
       <section class="systems-archive editorial-shell">
-        <a
-          class="system-row"
-          href="https://github.com/zjunlp/EasyEdit"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—01</span>
-          <div class="system-title">
-            <p data-copy="projects.easyeditType">Open-source contribution · Active</p>
-            <h2 class="latin-title">EasyEdit</h2>
-          </div>
-          <p data-copy="projects.easyeditBody">
-            Upstream development for a knowledge-editing framework, including model compatibility, multi-GPU
-            execution, device placement, documentation, and regression tests.
-          </p>
-          <ul>
-            <li>LLM editing</li>
-            <li>PyTorch</li>
-            <li>Testing</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
         <a
           class="system-row"
           href="https://github.com/TengJiao33/AetherWeave"
@@ -107,7 +84,7 @@
           data-reveal
           data-cursor-text="OPEN"
         >
-          <span class="system-number">S—02</span>
+          <span class="system-number">S—01</span>
           <div class="system-title">
             <p data-copy="projects.aetherType">Digital twin</p>
             <h2 class="latin-title">AetherWeave</h2>
@@ -133,7 +110,7 @@
           data-reveal
           data-cursor-text="OPEN"
         >
-          <span class="system-number">S—03</span>
+          <span class="system-number">S—02</span>
           <div class="system-title">
             <p data-copy="projects.digestType">Literature workflow</p>
             <h2 class="latin-title">ArXiv Daily Digest</h2>
@@ -158,7 +135,7 @@
           data-reveal
           data-cursor-text="OPEN"
         >
-          <span class="system-number">S—04</span>
+          <span class="system-number">S—03</span>
           <div class="system-title">
             <p data-copy="projects.skillopsType">Agent tooling</p>
             <h2 class="latin-title">SkillOps</h2>
@@ -183,7 +160,7 @@
           data-reveal
           data-cursor-text="OPEN"
         >
-          <span class="system-number">S—05</span>
+          <span class="system-number">S—04</span>
           <div class="system-title">
             <p data-copy="projects.trendType">Model intelligence</p>
             <h2 class="latin-title">LLM Trend Observer</h2>
@@ -208,7 +185,7 @@
           data-reveal
           data-cursor-text="OPEN"
         >
-          <span class="system-number">S—06</span>
+          <span class="system-number">S—05</span>
           <div class="system-title">
             <p data-copy="projects.carsType">Data pipeline</p>
             <h2 class="latin-title">Cars Scraper</h2>
@@ -234,8 +211,8 @@
           </blockquote>
           <div>
             <p data-copy="projects.principleBody">
-              My recent EasyEdit work includes targeted regression matrices, multi-GPU boundary tests, and
-              method-level verification on real execution paths.
+              Each listed system links to a public repository where its implementation and project history can
+              be inspected.
             </p>
             <a
               href="https://github.com/TengJiao33"

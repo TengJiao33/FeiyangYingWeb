@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Notes by Feiyang Ying on research, building, and ideas worth keeping."
+    />
+    <meta name="theme-color" content="#f2f3f4" />
+    <title>Notes — Feiyang Ying</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/app.js" defer></script>
+  </head>
+  <body data-page="notes">
+    <div class="cursor-tracker" data-cursor aria-hidden="true">
+      <span data-cursor-label></span>
+    </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <aside class="folio-rail" aria-hidden="true">
+      <span class="folio-name">FEIYANG YING / 应飞扬</span>
+      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
+    </aside>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-language-control">
+          <span>LANGUAGE / 语言</span>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <span>/</span>
+            <button type="button" data-language="cn" aria-pressed="false">CN</button>
+          </div>
+        </div>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
+            <span>00</span><b data-copy="nav.home">Index</b>
+          </a>
+          <a href="../research/" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
+            <span>01</span><b data-copy="nav.research">Research</b>
+          </a>
+          <a href="../projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
+            <span>02</span><b data-copy="nav.projects">Projects</b>
+          </a>
+          <a href="./" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
+            <span>03</span><b data-copy="nav.notes">Notes</b>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-title notes-page-title editorial-shell">
+        <span class="page-title-number" aria-hidden="true">03</span>
+        <div data-reveal>
+          <p class="section-code" data-copy="notes.kicker">Notes archive / 03</p>
+          <h1 data-copy="notes.title">Notes.</h1>
+        </div>
+        <div class="page-title-copy" data-reveal>
+          <p data-copy="notes.intro">
+            Research fragments, project retrospectives, and thoughts that do not need to become conclusions yet.
+          </p>
+          <span data-copy="notes.thread">Fragments · Essays · Work in progress</span>
+        </div>
+      </section>
+
+      <section class="notes-archive editorial-shell" aria-label="Published notes">
+        <div class="notes-ledger" data-reveal>
+          <p data-copy="notes.count">01 published note</p>
+          <p data-copy="notes.formats">Fragment / Essay</p>
+        </div>
+
+        <article class="note-row" data-reveal>
+          <div class="note-row-meta">
+            <time datetime="2026-07-30" data-copy="notes.firstDate">July 30, 2026</time>
+            <span>N—01</span>
+          </div>
+          <div class="note-row-type">
+            <strong data-copy="notes.pinned">Pinned</strong>
+            <span data-copy="notes.essay">Essay</span>
+          </div>
+          <div class="note-row-copy">
+            <h2>
+              <a
+                href="./why-notes/"
+                data-language-link
+                data-cursor-text="READ"
+                data-copy="notes.firstTitle"
+              >A note before the notes</a>
+            </h2>
+            <p data-copy="notes.firstExcerpt">
+              Why this page exists, what belongs here, and what does not need to become a formal result.
+            </p>
+            <a
+              class="note-row-link"
+              href="./why-notes/"
+              data-language-link
+              data-magnetic
+              data-cursor-text="READ"
+            >
+              <span data-copy="notes.read">Read note</span><i aria-hidden="true">→</i>
+            </a>
+          </div>
+          <a
+            class="note-row-arrow"
+            href="./why-notes/"
+            data-language-link
+            data-cursor-text="READ"
+            aria-label="Read note"
+          >↗</a>
+        </article>
+
+        <p class="notes-future" data-reveal data-copy="notes.future">
+          More entries will appear when there is something real to keep.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="editorial-shell footer-inner">
+        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
+        <p data-copy="footer.note">Research · Projects · Notes</p>
+        <a
+          href="https://github.com/TengJiao33"
+          target="_blank"
+          rel="noreferrer"
+          data-cursor-text="OPEN"
+        >
+          GitHub →
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

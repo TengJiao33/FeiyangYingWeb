@@ -34,10 +34,14 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="identity" href="../" data-language-link data-magnetic data-cursor-text="INDEX">
-          <strong>FY—A</strong>
-          <span data-copy="header.note">Personal research archive</span>
-        </a>
+        <div class="header-language-control">
+          <span>LANGUAGE / 语言</span>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <span>/</span>
+            <button type="button" data-language="cn" aria-pressed="false">CN</button>
+          </div>
+        </div>
         <nav class="primary-nav" aria-label="Primary navigation">
           <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
             <span>00</span><b data-copy="nav.home">Index</b>
@@ -48,12 +52,10 @@
           <a href="../projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
             <span>02</span><b data-copy="nav.projects">Projects</b>
           </a>
+          <a href="../notes/" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
+            <span>03</span><b data-copy="nav.notes">Notes</b>
+          </a>
         </nav>
-        <div class="language-switch" role="group" aria-label="Language">
-          <button type="button" data-language="en" aria-pressed="true">EN</button>
-          <span>/</span>
-          <button type="button" data-language="cn" aria-pressed="false">CN</button>
-        </div>
       </div>
     </header>
 

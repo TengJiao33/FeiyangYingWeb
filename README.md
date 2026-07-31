@@ -26,9 +26,12 @@ Then open <http://localhost:4173>.
 
 - `index.html` — homepage
 - `research/index.html` — selected research
-- `projects/index.html` — open-source and engineering work
+- `projects/index.html` — selected engineering and research systems
+- `notes/index.html` — notes archive
+- `notes/why-notes/index.html` — introductory note
 - `assets/styles.css` — editorial design system and responsive layout
-- `assets/app.js` — bilingual copy, navigation state, pointer interactions, and reveal effects
+- `assets/app.js` — bilingual copy, navigation state, terminal, contact QR dialog, and reveal effects
+- `assets/contact-qr/` — public-facing contact QR images
 
 ## Content boundary
 
@@ -37,9 +40,9 @@ This public-facing draft includes only a curated subset of the internal evidence
 - confirm the public wording of manuscripts with collaborators;
 - confirm the final domain and contact email;
 - recheck GPA, rank, and manuscript status;
-- add public paper links only when they are actually available;
+- enable the prepared DOI/PDF links only when public URLs are actually available;
 - do not add private mentor conversations, submission IDs, review deadlines, or unsettled collaborations.
 
 ## Domain
 
-No production domain is hard-coded yet. Once domain verification is complete, connect the repository to Vercel and add the exact DNS records shown by Vercel.
+No production hosting configuration is committed yet. Once domain verification is complete, connect the repository to the chosen static host and add the exact DNS records it provides.
