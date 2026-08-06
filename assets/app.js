@@ -121,6 +121,9 @@ import { createSafeStorage, safeInit } from "./js/utils.js";
       "projects.intro":
         "Research tools, data systems, and interactive projects. I care about explicit assumptions, repeatable tests, and engineering that makes failure visible.",
       "projects.thread": "Research tooling · Data systems · Interactive systems",
+      "projects.chemvellumType": "Scientific writing system",
+      "projects.chemvellumBody":
+        "An agent-facing chemistry-review system that connects literature discovery, full-text evidence, citations, figures, and deterministic DOCX/PDF export in one inspected workflow.",
       "projects.aetherType": "Digital twin",
       "projects.aetherBody":
         "A low-altitude economy AI digital-twin engine with real-time 3D visualization and scheduling for more than 500 simulated drones.",
@@ -272,6 +275,9 @@ import { createSafeStorage, safeInit } from "./js/utils.js";
       "projects.intro":
         "这里记录研究工具、数据系统和交互项目。我关心显式假设、可重复测试，以及能够让失败保持可见的工程。",
       "projects.thread": "研究工具 · 数据系统 · 交互系统",
+      "projects.chemvellumType": "科研写作系统",
+      "projects.chemvellumBody":
+        "面向智能体的化学综述系统，将文献发现、全文证据、引文、图表与确定性的 DOCX/PDF 导出连接为一套可检查工作流。",
       "projects.aetherType": "数字孪生",
       "projects.aetherBody": "低空经济人工智能数字孪生引擎，支持五百余架模拟无人机的实时三维可视化与调度。",
       "projects.digestType": "文献工作流",
