@@ -1,0 +1,9 @@
+{
+  "name": "feiyang-ying-research-archive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check-site.mjs"
+  }
+}

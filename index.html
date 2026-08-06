@@ -19,8 +19,9 @@
       rel="stylesheet"
     />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/styles.css" />
-    <script src="./assets/app.js" defer></script>
+    <script src="./assets/app.js" type="module"></script>
   </head>
   <body data-page="home">
     <div class="cursor-tracker" data-cursor aria-hidden="true">
@@ -198,12 +199,16 @@
                   data-terminal-input
                 />
               </form>
-              <p class="terminal-hint">
-                <span>Views</span>
-                <button type="button" data-terminal-shortcut="whoami" aria-pressed="true">whoami</button>
-                <button type="button" data-terminal-shortcut="route">route</button>
-                <button type="button" data-terminal-shortcut="runtime">runtime</button>
-              </p>
+              <div class="terminal-hint" aria-label="Try terminal commands">
+                <span class="terminal-hint-prompt" aria-hidden="true">
+                  <strong>try</strong><span>@feiyang</span>:~$
+                </span>
+                <span class="terminal-hint-commands">
+                  <button type="button" data-terminal-shortcut="whoami" aria-pressed="true">whoami</button>
+                  <button type="button" data-terminal-shortcut="route">route</button>
+                  <button type="button" data-terminal-shortcut="runtime">runtime</button>
+                </span>
+              </div>
             </div>
           </div>
           <div class="contact-labels" aria-label="Contact methods">
@@ -428,6 +433,8 @@
           data-contact-qr-image
           src="./assets/contact-qr/qq.jpg"
           alt="QQ QR contact card"
+          loading="lazy"
+          decoding="async"
         />
       </section>
     </div>

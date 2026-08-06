@@ -4,6 +4,8 @@ A bilingual, research-first personal website for Feiyang Ying (应飞扬).
 
 The site is intentionally dependency-free: plain HTML, CSS, and JavaScript. It can be hosted on Vercel, GitHub Pages, Cloudflare Pages, or any static web host.
 
+Browser behavior is split into native ES modules. The shared entry initializes each feature independently so that an optional interaction cannot prevent the rest of the page from loading.
+
 The visual system is an editorial research archive rather than a product-style landing page:
 
 - Times New Roman for English and Noto Serif SC for Chinese;
@@ -17,10 +19,19 @@ The visual system is an editorial research archive rather than a product-style l
 From this directory:
 
 ```powershell
-python -m http.server 4173
+npm run dev
 ```
 
 Then open <http://localhost:4173>.
+
+Do not open `index.html` through a `file://` URL. Browsers do not resolve clean directory
+links to their `index.html` files in that mode, and native ES modules require an HTTP origin.
+
+Run the zero-dependency site checks before publishing:
+
+```powershell
+npm run check
+```
 
 ## Structure
 
@@ -30,8 +41,11 @@ Then open <http://localhost:4173>.
 - `notes/index.html` — notes archive
 - `notes/why-notes/index.html` — introductory note
 - `assets/styles.css` — editorial design system and responsive layout
-- `assets/app.js` — bilingual copy, navigation state, terminal, contact QR dialog, and reveal effects
+- `assets/app.js` — bilingual copy and isolated feature orchestration
+- `assets/js/` — core navigation, safe storage, reveal, pointer, terminal, heart, and contact modules
 - `assets/contact-qr/` — public-facing contact QR images
+- `scripts/check-site.mjs` — syntax, link, manifest, page-structure, and translation checks
+- `scripts/serve.mjs` — zero-dependency local server with deployment-like clean routes
 
 ## Content boundary
 

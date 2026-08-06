@@ -1,3 +1,8 @@
+import { initCore } from "./js/core.js";
+import { initPageMotion } from "./js/reveal.js";
+import { initPointerEffects } from "./js/pointer.js";
+import { createSafeStorage, safeInit } from "./js/utils.js";
+
 (() => {
   const root = document.documentElement;
   const body = document.body;
@@ -9,6 +14,7 @@
       "title.research": "Research — Feiyang Ying",
       "title.projects": "Projects — Feiyang Ying",
       "title.notes": "Notes — Feiyang Ying",
+      "title.note": "A note before the notes — Feiyang Ying",
       "meta.home":
         "The personal research archive of Feiyang Ying, an undergraduate researcher working on language-model representations, evaluation, and reliable AI systems.",
       "meta.research":
@@ -17,6 +23,8 @@
         "Engineering and research systems by Feiyang Ying, including AetherWeave, ArXiv Daily Digest, and local agent tooling.",
       "meta.notes":
         "Notes by Feiyang Ying on research, building, and ideas worth keeping.",
+      "meta.note":
+        "Why Feiyang Ying keeps a notes archive for research fragments, project retrospectives, and unfinished ideas worth remembering.",
       "nav.home": "Index",
       "nav.research": "Research",
       "nav.projects": "Projects",
@@ -162,11 +170,13 @@
       "title.research": "研究 — 应飞扬",
       "title.projects": "项目 — 应飞扬",
       "title.notes": "随记 — 应飞扬",
+      "title.note": "写在前面 — 应飞扬",
       "meta.home":
         "应飞扬的个人研究档案，记录语言模型表征、评估与可靠人工智能系统相关研究。",
       "meta.research": "应飞扬在语义建模、表征去偏和可靠语言模型系统方向的代表性研究。",
       "meta.projects": "应飞扬的工程与研究系统，包括 AetherWeave、ArXiv Daily Digest 和本地智能体工具。",
       "meta.notes": "应飞扬关于研究、项目和一些值得留下的想法的随记。",
+      "meta.note": "应飞扬为什么保留一个空间，记录研究片段、项目复盘和尚未完成但值得记住的想法。",
       "nav.home": "索引",
       "nav.research": "研究",
       "nav.projects": "项目",
@@ -296,657 +306,44 @@
     },
   };
 
-  const titleNode = document.querySelector("title");
-  const descriptionNode = document.querySelector('meta[name="description"]');
-  const languageButtons = [...document.querySelectorAll("[data-language]")];
-  const languageLinks = [...document.querySelectorAll("[data-language-link]")];
-  let syncProfileHeartCopy = () => {};
-  let syncContactQrCopy = () => {};
-
-  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-  const savedLanguage = localStorage.getItem("fy-language");
-  const initialLanguage = ["en", "cn"].includes(requestedLanguage)
-    ? requestedLanguage
-    : ["en", "cn"].includes(savedLanguage)
-      ? savedLanguage
-      : "en";
-
-  const updateInternalLinks = (language) => {
-    languageLinks.forEach((link) => {
-      const url = new URL(link.getAttribute("href"), window.location.href);
-      if (language === "cn") {
-        url.searchParams.set("lang", "cn");
-      } else {
-        url.searchParams.delete("lang");
-      }
-      link.href = url.href;
-    });
-  };
-
-  const applyLanguage = (language, persist = true) => {
-    const dictionary = copy[language];
-    root.lang = language === "cn" ? "zh-CN" : "en";
-    root.dataset.lang = language;
-
-    document.querySelectorAll("[data-copy]").forEach((node) => {
-      const value = dictionary[node.dataset.copy];
-      if (value !== undefined) node.textContent = value;
-    });
-
-    document.querySelectorAll("[data-copy-rich]").forEach((node) => {
-      const value = dictionary[node.dataset.copyRich];
-      if (value !== undefined) node.innerHTML = value;
-    });
-
-    languageButtons.forEach((button) => {
-      const isActive = button.dataset.language === language;
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-
-    if (titleNode) titleNode.textContent = dictionary[`title.${page}`];
-    if (descriptionNode) descriptionNode.content = dictionary[`meta.${page}`];
-    updateInternalLinks(language);
-    syncProfileHeartCopy();
-    syncContactQrCopy();
-
-    const currentUrl = new URL(window.location.href);
-    if (language === "cn") {
-      currentUrl.searchParams.set("lang", "cn");
-    } else {
-      currentUrl.searchParams.delete("lang");
-    }
-    window.history.replaceState({}, "", currentUrl);
-
-    if (persist) localStorage.setItem("fy-language", language);
-  };
-
-  languageButtons.forEach((button) => {
-    button.addEventListener("click", () => applyLanguage(button.dataset.language));
-  });
-  applyLanguage(initialLanguage, false);
-
-  document.querySelectorAll("[data-current-year]").forEach((node) => {
-    node.textContent = String(new Date().getFullYear());
-  });
-
-  document.querySelectorAll("[data-nav]").forEach((link) => {
-    if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
-  });
-
-  const heartButton = document.querySelector("[data-heart-button]");
-  const heartCount = heartButton?.querySelector("[data-heart-count]");
-  const heartIcon = heartButton?.querySelector(".profile-heart-icon");
-  const heartHint = document.querySelector("[data-heart-hint]");
-  const heartStorageKey = "fy-profile-heart-v1";
-  let heartState = { count: 0, liked: false };
-
-  // Front-end adapter for the current static site. Replace read/add with API calls
-  // when a shared counter and server-side IP or account deduplication are available.
-  const profileHeartStore = {
-    async read() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(heartStorageKey) || "null");
-        if (!saved || typeof saved !== "object") return { count: 0, liked: false };
-        return {
-          count: Number.isFinite(saved.count) && saved.count >= 0 ? Math.floor(saved.count) : 0,
-          liked: saved.liked === true,
-        };
-      } catch {
-        return { count: 0, liked: false };
-      }
-    },
-    async add(current) {
-      if (current.liked) return current;
-      const next = { count: current.count + 1, liked: true };
-      try {
-        localStorage.setItem(heartStorageKey, JSON.stringify(next));
-      } catch {
-        // The session still updates when storage is unavailable.
-      }
-      return next;
-    },
-  };
-
-  const renderProfileHeart = () => {
-    if (!heartButton || !heartCount || !heartIcon) return;
-    const dictionary = copy[root.dataset.lang] || copy.en;
-    const label = heartState.liked ? dictionary["home.heartLiked"] : dictionary["home.heartPrompt"];
-    const hint = heartState.liked ? dictionary["home.heartHintLiked"] : dictionary["home.heartHint"];
-    heartCount.textContent = String(heartState.count);
-    heartIcon.textContent = heartState.liked ? "♥" : "♡";
-    if (heartHint) heartHint.textContent = hint;
-    heartButton.classList.toggle("is-liked", heartState.liked);
-    heartButton.setAttribute("aria-pressed", String(heartState.liked));
-    heartButton.setAttribute("aria-label", label);
-    heartButton.title = label;
-  };
-
-  syncProfileHeartCopy = renderProfileHeart;
-  if (heartButton) {
-    profileHeartStore.read().then((state) => {
-      heartState = state;
-      renderProfileHeart();
-    });
-
-    heartButton.addEventListener("click", async () => {
-      if (heartState.liked || heartButton.disabled) return;
-      heartButton.disabled = true;
-      heartState = await profileHeartStore.add(heartState);
-      renderProfileHeart();
-      heartButton.classList.add("is-popping");
-      window.setTimeout(() => heartButton.classList.remove("is-popping"), 420);
-      heartButton.disabled = false;
-    });
-  }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealItems = [...document.querySelectorAll("[data-reveal]")];
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -7% 0px", threshold: 0.08 },
-    );
-    revealItems.forEach((item) => observer.observe(item));
-  }
-
-  const scrollProgress = document.querySelector("[data-scroll-progress]");
-  const updateScrollProgress = () => {
-    if (!scrollProgress) return;
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = total > 0 ? window.scrollY / total : 0;
-    scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
-  };
-  updateScrollProgress();
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-
   const finePointer = window.matchMedia("(pointer: fine)").matches;
-  if (!finePointer || reduceMotion) return;
+  const storage = createSafeStorage();
 
-  const cursor = document.querySelector("[data-cursor]");
-  const cursorLabel = cursor?.querySelector("[data-cursor-label]");
-  let currentX = window.innerWidth / 2;
-  let currentY = window.innerHeight / 2;
-  let targetX = currentX;
-  let targetY = currentY;
+  safeInit("page motion", () => initPageMotion({ root, reduceMotion }));
 
-  if (cursor) {
-    body.classList.add("cursor-ready");
+  const i18n = safeInit("core", () => initCore({ copy, storage, root, body, page }));
+  const getDictionary = () => i18n?.getDictionary() || copy[root.dataset.lang] || copy.en;
+  const subscribeLanguage = (listener) => i18n?.subscribe(listener);
 
-    const renderCursor = () => {
-      currentX += (targetX - currentX) * 0.18;
-      currentY += (targetY - currentY) * 0.18;
-      cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-      requestAnimationFrame(renderCursor);
-    };
-    renderCursor();
+  safeInit("pointer effects", () =>
+    initPointerEffects({ body, finePointer, reduceMotion }),
+  );
 
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        targetX = event.clientX;
-        targetY = event.clientY;
-        cursor.classList.add("is-visible");
-      },
-      { passive: true },
-    );
-
-    document.querySelectorAll("[data-cursor-text]").forEach((node) => {
-      node.addEventListener("pointerenter", () => {
-        cursor.classList.add("is-active");
-        if (cursorLabel) cursorLabel.textContent = node.dataset.cursorText;
-      });
-      node.addEventListener("pointerleave", () => {
-        cursor.classList.remove("is-active");
-        if (cursorLabel) cursorLabel.textContent = "";
-      });
+  const loadFeature = (name, loader) => {
+    loader().catch((error) => {
+      console.error(`[Feiyang archive] ${name} failed to load.`, error);
     });
+  };
 
-    document.documentElement.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
+  if (page === "home") {
+    loadFeature("heart", () =>
+      import("./js/heart.js").then(({ initHeart }) =>
+        safeInit("heart", () => initHeart({ storage, getDictionary, subscribeLanguage })),
+      ),
+    );
+    loadFeature("terminal", () =>
+      import("./js/terminal.js").then(({ initTerminal }) =>
+        safeInit("terminal", () => initTerminal({ reduceMotion })),
+      ),
+    );
+    loadFeature("contact", () =>
+      import("./js/contact.js").then(({ initContact }) =>
+        safeInit("contact", () =>
+          initContact({ body, getDictionary, subscribeLanguage, reduceMotion }),
+        ),
+      ),
+    );
   }
-
-  document.querySelectorAll(".terminal-window").forEach((terminal) => {
-    const form = terminal.querySelector("[data-terminal-form]");
-    const input = terminal.querySelector("[data-terminal-input]");
-    const output = terminal.querySelector("[data-terminal-output]");
-    const commandEcho = terminal.querySelector("[data-terminal-command]");
-    const demoPointer = terminal.querySelector(".terminal-demo-pointer");
-    const shortcuts = [...terminal.querySelectorAll("[data-terminal-shortcut]")];
-    if (!form || !input || !output || !commandEcho) return;
-
-    const responses = {
-      help: `
-        <p class="terminal-message"><strong>whoami</strong> — profile &nbsp; <strong>route</strong> — study path<br />
-        <strong>runtime</strong> — local system &nbsp; <strong>clear</strong> — reset</p>
-      `,
-      whoami: `
-        <p><span>Name</span><i>:</i><b class="terminal-value"><strong>Feiyang Ying</strong></b></p>
-        <p><span>Role</span><i>:</i><b class="terminal-value">Undergraduate Researcher</b></p>
-        <p><span>Study</span><i>:</i><b class="terminal-value">Chongqing University</b></p>
-        <p><span>Code</span><i>:</i><b class="terminal-value">Python / C++ / TypeScript</b></p>
-        <p><span>Focus</span><i>:</i><b class="terminal-value"><strong>NLP × Reliable Systems</strong></b></p>
-        <p><span>Work</span><i>:</i><b class="terminal-value">02 papers / 01 project</b></p>
-      `,
-      route: `
-        <p><span>2024</span><i>:</i><b class="terminal-value" aria-label="July 2024 — Economics and Business Administration">Jul · Econ. &amp; Business Admin.</b></p>
-        <p><span>2025</span><i>:</i><b class="terminal-value" aria-label="July 2025 — Information Management and Information Systems">Jul · Information Mgmt. &amp; IS</b></p>
-        <p><span>2026</span><i>:</i><b class="terminal-value" aria-label="February 2026 — Data Science and Big Data Technology">Feb · <strong>Data Science &amp; Big Data</strong></b></p>
-        <p><span>Path</span><i>:</i><b class="terminal-value">business → systems → data</b></p>
-      `,
-      runtime: `
-        <p><span>OS</span><i>:</i><b class="terminal-value">Windows · PowerShell</b></p>
-        <p><span>GPU</span><i>:</i><b class="terminal-value"><strong>RTX 5090</strong> · gaming</b></p>
-        <p><span>Code</span><i>:</i><b class="terminal-value">Python · PyTorch · Codex</b></p>
-        <p><span>Music</span><i>:</i><b class="terminal-value" aria-label="Kanye West, Frank Ocean, Lana Del Rey">Kanye · Frank · Lana</b></p>
-        <p><span>Games</span><i>:</i><b class="terminal-value" aria-label="PRAGMATA, Terraria, NARAKA, Palworld">PRAGMATA · Terraria · +2</b></p>
-        <p><span>CUDA</span><i>:</i><b class="terminal-value">OOM · as tradition demands</b></p>
-      `,
-    };
-
-    let demoRunning = false;
-    let demoRunId = 0;
-    let demoCommand = "whoami";
-    let demoPointerAnimation = null;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pause = (duration) =>
-      new Promise((resolve) => {
-        window.setTimeout(resolve, duration);
-      });
-
-    const setActiveShortcut = (command) => {
-      shortcuts.forEach((shortcut) => {
-        const isActive = shortcut.dataset.terminalShortcut === command;
-        shortcut.classList.toggle("is-active", isActive);
-        shortcut.setAttribute("aria-pressed", String(isActive));
-      });
-    };
-
-    const renderCommand = (command) => {
-      commandEcho.textContent = command;
-      setActiveShortcut(command);
-      output.removeAttribute("aria-hidden");
-      if (command === "clear") {
-        output.replaceChildren();
-      } else if (responses[command]) {
-        output.innerHTML = responses[command];
-      } else {
-        output.innerHTML = `<p class="terminal-message">command not found. Type <strong>help</strong>.</p>`;
-      }
-    };
-
-    const clearDemoState = () => {
-      demoRunning = false;
-      demoPointerAnimation?.cancel();
-      demoPointer.getAnimations().forEach((animation) => animation.cancel());
-      terminal.classList.remove(
-        "is-demo-running",
-        "is-demo-clicking",
-        "is-demo-typing",
-        "is-demo-entering",
-        "is-demo-preparing",
-        "is-demo-output",
-      );
-    };
-
-    const stopDemo = (command = null) => {
-      demoRunId += 1;
-      clearDemoState();
-      if (command) renderCommand(command);
-    };
-
-    const runCommand = (rawCommand) => {
-      const command = rawCommand.trim().toLowerCase() || "help";
-      stopDemo();
-      renderCommand(command);
-      input.value = "";
-      input.focus({ preventScroll: true });
-    };
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      runCommand(input.value);
-    });
-
-    const playDemo = async (command) => {
-      if (!terminal.hasAttribute("data-terminal-demo") || !demoPointer || reduceMotion) {
-        runCommand(command);
-        return;
-      }
-
-      stopDemo();
-      const runId = demoRunId;
-      demoCommand = command;
-      demoRunning = true;
-      terminal.classList.add("is-demo-running", "is-demo-preparing");
-      commandEcho.textContent = "";
-      output.innerHTML = responses[command];
-      output.setAttribute("aria-hidden", "true");
-      setActiveShortcut(command);
-
-      await pause(150);
-      if (runId !== demoRunId) return;
-
-      demoPointerAnimation = demoPointer.animate(
-        [
-          {
-            opacity: 0,
-            transform: "translate(148px, -86px) rotate(-17deg) scale(0.96)",
-          },
-          {
-            opacity: 1,
-            offset: 0.16,
-            transform: "translate(128px, -73px) rotate(-16deg) scale(1)",
-          },
-          {
-            opacity: 1,
-            offset: 0.72,
-            transform: "translate(22px, -8px) rotate(-13deg) scale(1)",
-          },
-          {
-            opacity: 1,
-            transform: "translate(6px, -1px) rotate(-12deg) scale(1)",
-          },
-        ],
-        {
-          duration: 760,
-          easing: "cubic-bezier(0.22, 0.78, 0.24, 1)",
-          fill: "forwards",
-        },
-      );
-
-      try {
-        await demoPointerAnimation.finished;
-      } catch {
-        return;
-      }
-      if (runId !== demoRunId) return;
-
-      terminal.classList.add("is-demo-clicking");
-      await pause(150);
-      if (runId !== demoRunId) return;
-
-      terminal.classList.remove("is-demo-clicking");
-      terminal.classList.add("is-demo-typing");
-      demoPointer.animate(
-        [
-          { opacity: 1, transform: "translate(6px, -1px) rotate(-12deg) scale(1)" },
-          { opacity: 0, transform: "translate(12px, 4px) rotate(-9deg) scale(0.92)" },
-        ],
-        { duration: 170, easing: "ease-out", fill: "forwards" },
-      );
-
-      const typingDelays = [72, 54, 68, 49, 82, 58, 64];
-      for (let index = 0; index < command.length; index += 1) {
-        if (runId !== demoRunId) return;
-        commandEcho.textContent += command[index];
-        await pause(typingDelays[index % typingDelays.length]);
-      }
-
-      if (runId !== demoRunId) return;
-      terminal.classList.remove("is-demo-typing");
-      terminal.classList.add("is-demo-entering");
-      await pause(160);
-      if (runId !== demoRunId) return;
-
-      terminal.classList.remove("is-demo-entering");
-      terminal.classList.remove("is-demo-preparing");
-      output.removeAttribute("aria-hidden");
-      terminal.classList.add("is-demo-output");
-      await pause(600);
-
-      if (runId !== demoRunId) return;
-      clearDemoState();
-    };
-
-    shortcuts.forEach((shortcut) => {
-      shortcut.addEventListener("click", () => {
-        playDemo(shortcut.dataset.terminalShortcut || "whoami");
-      });
-    });
-
-    terminal.addEventListener(
-      "pointerdown",
-      (event) => {
-        if (demoRunning && !event.target.closest("[data-terminal-shortcut]")) {
-          stopDemo(demoCommand);
-        }
-      },
-      { capture: true },
-    );
-
-    window.addEventListener(
-      "keydown",
-      () => {
-        if (demoRunning) stopDemo(demoCommand);
-      },
-      { capture: true },
-    );
-
-    setActiveShortcut(commandEcho.textContent.trim().toLowerCase());
-    if (terminal.hasAttribute("data-terminal-demo")) {
-      playDemo("whoami");
-    }
-  });
-
-  const contactLabelCanvas = document.querySelector(".contact-labels");
-  const contactLabels = contactLabelCanvas ? [...contactLabelCanvas.querySelectorAll(".paper-label")] : [];
-
-  const hashContactLabel = (value) => {
-    let hash = 2166136261;
-    for (let index = 0; index < value.length; index += 1) {
-      hash ^= value.charCodeAt(index);
-      hash = Math.imul(hash, 16777619);
-    }
-    return hash >>> 0;
-  };
-
-  const seededContactValue = (seed) => {
-    let value = seed + 0x6d2b79f5;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-
-  const contactRectsOverlap = (first, second, gap) =>
-    first.left < second.right + gap &&
-    first.right + gap > second.left &&
-    first.top < second.bottom + gap &&
-    first.bottom + gap > second.top;
-
-  const layoutContactLabels = () => {
-    if (!contactLabelCanvas || !contactLabels.length) return;
-    const width = contactLabelCanvas.clientWidth;
-    if (!width) return;
-
-    const sizes = contactLabels.map((label) => ({
-      label,
-      width: label.offsetWidth,
-      height: label.offsetHeight,
-    }));
-    const widest = Math.max(...sizes.map((item) => item.width));
-    const horizontalGap = width < 420 ? 8 : 16;
-    const columns = width >= widest * 3 + horizontalGap * 2 + 12 ? 3 : 2;
-    const rows = Math.ceil(sizes.length / columns);
-    const minimumHeight = width < 420 ? 224 : 238;
-    const canvasHeight = Math.max(minimumHeight, rows * (width < 420 ? 96 : 108) + 24);
-    const paddingX = width < 420 ? 2 : 10;
-    const paddingY = 12;
-    const cellWidth = (width - paddingX * 2) / columns;
-    const cellHeight = (canvasHeight - paddingY * 2) / rows;
-    const orderlyShuffle =
-      columns === 3 && sizes.length === 6 ? [0, 1, 3, 2, 4, 5] : sizes.map((_, index) => index);
-    const rotations = [-4.8, 3.2, 2.4, 4.1, -3.1, 3.7];
-    const placed = [];
-
-    contactLabelCanvas.style.height = `${canvasHeight}px`;
-    contactLabelCanvas.style.minHeight = `${canvasHeight}px`;
-
-    sizes.forEach((item, index) => {
-      const slot = orderlyShuffle[index] ?? index;
-      const column = slot % columns;
-      const row = Math.floor(slot / columns);
-      const seed = hashContactLabel(`${item.label.className}:${Math.round(width)}`);
-      const freeX = Math.max(0, cellWidth - item.width - 10);
-      const jitterX = (seededContactValue(seed) - 0.5) * Math.min(16, freeX);
-      const jitterY = (seededContactValue(seed + 11) - 0.5) * 12;
-      const anchorX =
-        paddingX + column * cellWidth + (cellWidth - item.width) / 2 + jitterX;
-      const anchorY =
-        paddingY + row * cellHeight + (cellHeight - item.height) / 2 + jitterY;
-      const searchOffsets = [0, -6, 6, -12, 12, -18, 18];
-      let position = null;
-
-      for (const offsetY of searchOffsets) {
-        for (const offsetX of searchOffsets) {
-          const left = Math.min(
-            width - paddingX - item.width,
-            Math.max(paddingX, anchorX + offsetX),
-          );
-          const top = Math.min(
-            canvasHeight - paddingY - item.height,
-            Math.max(paddingY, anchorY + offsetY),
-          );
-          const candidate = {
-            left,
-            top,
-            right: left + item.width,
-            bottom: top + item.height,
-          };
-          if (!placed.some((rect) => contactRectsOverlap(candidate, rect, horizontalGap))) {
-            position = candidate;
-            break;
-          }
-        }
-        if (position) break;
-      }
-
-      const finalPosition = position || {
-        left: Math.max(paddingX, anchorX),
-        top: Math.max(paddingY, anchorY),
-        right: Math.max(paddingX, anchorX) + item.width,
-        bottom: Math.max(paddingY, anchorY) + item.height,
-      };
-      placed.push(finalPosition);
-      const rotation = rotations[index % rotations.length];
-      item.label.style.left = `${finalPosition.left.toFixed(1)}px`;
-      item.label.style.top = `${finalPosition.top.toFixed(1)}px`;
-      item.label.style.right = "auto";
-      item.label.style.setProperty("--label-rotation", `${rotation}deg`);
-      item.label.style.setProperty("--label-hover-rotation", `${(rotation * 0.24).toFixed(2)}deg`);
-    });
-  };
-
-  if (contactLabelCanvas) {
-    window.requestAnimationFrame(layoutContactLabels);
-    if ("ResizeObserver" in window) {
-      const contactLayoutObserver = new ResizeObserver(() => {
-        window.requestAnimationFrame(layoutContactLabels);
-      });
-      contactLayoutObserver.observe(contactLabelCanvas);
-    } else {
-      window.addEventListener("resize", layoutContactLabels, { passive: true });
-    }
-  }
-
-  const contactQrTriggers = [...document.querySelectorAll("[data-contact-qr]")];
-  const contactQrModal = document.querySelector("[data-contact-qr-modal]");
-  const contactQrDialog = contactQrModal?.querySelector(".contact-qr-dialog");
-  const contactQrCloseButton = contactQrModal?.querySelector(".contact-qr-close");
-  const contactQrImage = contactQrModal?.querySelector("[data-contact-qr-image]");
-  let activeContactQrTrigger = null;
-  let contactQrCloseTimer = 0;
-
-  const renderContactQr = () => {
-    const dictionary = copy[root.dataset.lang] || copy.en;
-    contactQrTriggers.forEach((trigger) => {
-      const platform = dictionary[trigger.dataset.contactKey] || trigger.dataset.contactKey;
-      trigger.setAttribute(
-        "aria-label",
-        `${platform}: ${trigger.dataset.contactAccount}. ${dictionary["contact.qrOpen"]}`,
-      );
-      trigger.dataset.tooltip = `${platform} · ${dictionary["contact.qrTooltip"]}`;
-    });
-
-    contactQrModal
-      ?.querySelectorAll("[data-contact-qr-close]")
-      .forEach((button) => button.setAttribute("aria-label", dictionary["contact.qrClose"]));
-
-    if (!activeContactQrTrigger) return;
-    const platform =
-      dictionary[activeContactQrTrigger.dataset.contactKey] || activeContactQrTrigger.dataset.contactKey;
-    const image = activeContactQrTrigger.dataset.contactImage;
-    const cardLabel = `${platform} ${dictionary["contact.qrCard"]}`;
-
-    contactQrDialog?.setAttribute("aria-label", cardLabel);
-    if (contactQrImage && image) {
-      contactQrImage.src = image;
-      contactQrImage.alt = cardLabel;
-    }
-  };
-
-  const openContactQr = (trigger) => {
-    if (!contactQrModal || !contactQrDialog) return;
-    window.clearTimeout(contactQrCloseTimer);
-    activeContactQrTrigger = trigger;
-    renderContactQr();
-    contactQrModal.hidden = false;
-    contactQrModal.setAttribute("aria-hidden", "false");
-    body.classList.add("contact-qr-open");
-    window.requestAnimationFrame(() => {
-      contactQrModal.classList.add("is-open");
-      contactQrCloseButton?.focus({ preventScroll: true });
-    });
-  };
-
-  const closeContactQr = () => {
-    if (!contactQrModal || contactQrModal.hidden) return;
-    contactQrModal.classList.remove("is-open");
-    contactQrModal.setAttribute("aria-hidden", "true");
-    body.classList.remove("contact-qr-open");
-    const triggerToRestore = activeContactQrTrigger;
-    contactQrCloseTimer = window.setTimeout(() => {
-      contactQrModal.hidden = true;
-      activeContactQrTrigger = null;
-      triggerToRestore?.focus({ preventScroll: true });
-    }, reduceMotion ? 0 : 220);
-  };
-
-  syncContactQrCopy = renderContactQr;
-  renderContactQr();
-  contactQrTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => openContactQr(trigger));
-  });
-  contactQrModal?.querySelectorAll("[data-contact-qr-close]").forEach((button) => {
-    button.addEventListener("click", closeContactQr);
-  });
-  contactQrModal?.addEventListener("keydown", (event) => {
-    if (event.key === "Tab") {
-      event.preventDefault();
-      contactQrCloseButton?.focus();
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !contactQrModal || contactQrModal.hidden) return;
-    event.preventDefault();
-    closeContactQr();
-  });
-
-  document.querySelectorAll("[data-magnetic]").forEach((node) => {
-    node.addEventListener("pointermove", (event) => {
-      const rect = node.getBoundingClientRect();
-      const x = event.clientX - (rect.left + rect.width / 2);
-      const y = event.clientY - (rect.top + rect.height / 2);
-      node.style.transform = `translate(${x * 0.08}px, ${y * 0.1}px)`;
-    });
-    node.addEventListener("pointerleave", () => {
-      node.style.transform = "";
-    });
-  });
 })();

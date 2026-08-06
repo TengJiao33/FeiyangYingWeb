@@ -1,0 +1,90 @@
+export const initCore = ({ copy, storage, root, body, page }) => {
+  const titleNode = document.querySelector("title");
+  const descriptionNode = document.querySelector('meta[name="description"]');
+  const languageButtons = [...document.querySelectorAll("[data-language]")];
+  const languageLinks = [...document.querySelectorAll("[data-language-link]")];
+  const subscribers = new Set();
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  const savedLanguage = storage.get("fy-language");
+  let language = ["en", "cn"].includes(requestedLanguage)
+    ? requestedLanguage
+    : ["en", "cn"].includes(savedLanguage)
+      ? savedLanguage
+      : "en";
+
+  const updateInternalLinks = () => {
+    languageLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      if (!href) return;
+      const url = new URL(href, window.location.href);
+      if (language === "cn") url.searchParams.set("lang", "cn");
+      else url.searchParams.delete("lang");
+      link.href = url.href;
+    });
+  };
+
+  const notify = () => {
+    const detail = { language, dictionary: copy[language] || copy.en };
+    subscribers.forEach((listener) => listener(detail));
+  };
+
+  const applyLanguage = (nextLanguage, persist = true) => {
+    language = ["en", "cn"].includes(nextLanguage) ? nextLanguage : "en";
+    const dictionary = copy[language] || copy.en;
+    root.lang = language === "cn" ? "zh-CN" : "en";
+    root.dataset.lang = language;
+
+    document.querySelectorAll("[data-copy]").forEach((node) => {
+      const value = dictionary[node.dataset.copy];
+      if (value !== undefined) node.textContent = value;
+    });
+
+    document.querySelectorAll("[data-copy-rich]").forEach((node) => {
+      const value = dictionary[node.dataset.copyRich];
+      if (value !== undefined) node.innerHTML = value;
+    });
+
+    languageButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+    });
+
+    const title = dictionary[`title.${page}`];
+    const description = dictionary[`meta.${page}`];
+    if (titleNode && title) titleNode.textContent = title;
+    if (descriptionNode && description) descriptionNode.content = description;
+    updateInternalLinks();
+
+    const currentUrl = new URL(window.location.href);
+    if (language === "cn") currentUrl.searchParams.set("lang", "cn");
+    else currentUrl.searchParams.delete("lang");
+    window.history.replaceState({}, "", currentUrl);
+
+    if (persist) storage.set("fy-language", language);
+    notify();
+  };
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => applyLanguage(button.dataset.language));
+  });
+
+  document.querySelectorAll("[data-current-year]").forEach((node) => {
+    node.textContent = String(new Date().getFullYear());
+  });
+
+  const navPage = body.dataset.navPage || (page === "note" ? "notes" : page);
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    if (link.dataset.nav === navPage) link.setAttribute("aria-current", "page");
+  });
+
+  applyLanguage(language, false);
+
+  return {
+    getDictionary: () => copy[language] || copy.en,
+    getLanguage: () => language,
+    subscribe(listener) {
+      subscribers.add(listener);
+      listener({ language, dictionary: copy[language] || copy.en });
+      return () => subscribers.delete(listener);
+    },
+  };
+};
