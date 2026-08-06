@@ -39,10 +39,15 @@ The homepage heart uses `/api/heart`, a Vercel Function backed by Upstash Redis.
 global counter plus anonymous browser identifiers so one browser contributes at most once.
 
 Connect an Upstash Redis resource to the Vercel project through Marketplace Storage. The
-integration must provide these server-only environment variables:
+integration must provide one of these server-only environment-variable pairs:
 
 - `UPSTASH_REDIS_REST_URL`
 - `UPSTASH_REDIS_REST_TOKEN`
+
+or, for Vercel's native Marketplace resource:
+
+- `KV_REST_API_URL`
+- `KV_REST_API_TOKEN`
 
 Redeploy after connecting the resource. Never expose either value in browser code or commit it
 to the repository.

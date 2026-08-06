@@ -4,6 +4,8 @@ import heartHandler from "../api/heart.js";
 const originalFetch = globalThis.fetch;
 const originalUrl = process.env.UPSTASH_REDIS_REST_URL;
 const originalToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+const originalKvUrl = process.env.KV_REST_API_URL;
+const originalKvToken = process.env.KV_REST_API_TOKEN;
 const originalVercel = process.env.VERCEL;
 
 let count = 0;
@@ -100,6 +102,14 @@ try {
 
   delete process.env.UPSTASH_REDIS_REST_URL;
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  process.env.KV_REST_API_URL = "https://redis.example.test";
+  process.env.KV_REST_API_TOKEN = "test-token";
+  const marketplaceVariables = await invoke("GET", { cookie });
+  assert.equal(marketplaceVariables.status, 200);
+  assert.deepEqual(marketplaceVariables.body, { count: 1, liked: true });
+
+  delete process.env.KV_REST_API_URL;
+  delete process.env.KV_REST_API_TOKEN;
   const unavailable = await invoke("GET");
   assert.equal(unavailable.status, 503);
 
@@ -115,6 +125,10 @@ try {
   else process.env.UPSTASH_REDIS_REST_URL = originalUrl;
   if (originalToken === undefined) delete process.env.UPSTASH_REDIS_REST_TOKEN;
   else process.env.UPSTASH_REDIS_REST_TOKEN = originalToken;
+  if (originalKvUrl === undefined) delete process.env.KV_REST_API_URL;
+  else process.env.KV_REST_API_URL = originalKvUrl;
+  if (originalKvToken === undefined) delete process.env.KV_REST_API_TOKEN;
+  else process.env.KV_REST_API_TOKEN = originalKvToken;
   if (originalVercel === undefined) delete process.env.VERCEL;
   else process.env.VERCEL = originalVercel;
 }
