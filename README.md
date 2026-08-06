@@ -33,6 +33,20 @@ Run the zero-dependency site checks before publishing:
 npm run check
 ```
 
+## Shared heart counter
+
+The homepage heart uses `/api/heart`, a Vercel Function backed by Upstash Redis. It stores a
+global counter plus anonymous browser identifiers so one browser contributes at most once.
+
+Connect an Upstash Redis resource to the Vercel project through Marketplace Storage. The
+integration must provide these server-only environment variables:
+
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+Redeploy after connecting the resource. Never expose either value in browser code or commit it
+to the repository.
+
 ## Structure
 
 - `index.html` — homepage
@@ -44,7 +58,9 @@ npm run check
 - `assets/app.js` — bilingual copy and isolated feature orchestration
 - `assets/js/` — core navigation, safe storage, reveal, pointer, terminal, heart, and contact modules
 - `assets/contact-qr/` — public-facing contact QR images
+- `api/heart.js` — shared heart-count API and anonymous duplicate prevention
 - `scripts/check-site.mjs` — syntax, link, manifest, page-structure, and translation checks
+- `scripts/check-heart.mjs` — isolated heart API behavior checks with a mock Redis service
 - `scripts/serve.mjs` — zero-dependency local server with deployment-like clean routes
 
 ## Content boundary

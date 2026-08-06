@@ -2,6 +2,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import heartHandler from "../api/heart.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number.parseInt(process.argv[2] || "4173", 10);
@@ -37,7 +38,13 @@ const resolveRequest = (requestUrl) => {
   return existsSync(target) && statSync(target).isFile() ? target : null;
 };
 
-const server = createServer((request, response) => {
+const server = createServer(async (request, response) => {
+  const pathname = new URL(request.url || "/", "http://localhost").pathname;
+  if (pathname === "/api/heart") {
+    await heartHandler(request, response);
+    return;
+  }
+
   const target = resolveRequest(request.url || "/");
   const file = target || path.join(root, "404.html");
   const status = target ? 200 : 404;

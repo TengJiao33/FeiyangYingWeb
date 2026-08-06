@@ -113,6 +113,7 @@ button {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   writing-mode: vertical-rl;
+  pointer-events: none;
 }
 
 .folio-rail .folio-name {
@@ -517,6 +518,18 @@ main,
   outline: 0;
   box-shadow: 0 9px 22px rgba(103, 34, 54, 0.13);
   transform: translateY(-2px);
+}
+
+.profile-heart:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+.profile-heart.is-unavailable {
+  border-color: #aab2b8;
+  color: #7f898f;
+  cursor: not-allowed;
 }
 
 .profile-heart-icon {

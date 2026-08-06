@@ -55,8 +55,12 @@ import { createSafeStorage, safeInit } from "./js/utils.js";
         "I want to pair research judgment with the ability to build: choosing worthwhile questions, then testing them carefully in research and code. I am always happy to connect.",
       "home.heartPrompt": "Send a heart",
       "home.heartLiked": "Heart sent — thank you!",
+      "home.heartLoading": "Loading shared heart count",
+      "home.heartUnavailable": "Heart counter temporarily unavailable",
       "home.heartHint": "Leave a little heart!",
       "home.heartHintLiked": "Thank you! 💗",
+      "home.heartHintLoading": "Counting hearts…",
+      "home.heartHintUnavailable": "The heart counter will be back soon.",
       "home.newsTitle": "News! ✨",
       "home.newsOneDate": "2026.07",
       "home.newsOne":
@@ -206,8 +210,12 @@ import { createSafeStorage, safeInit } from "./js/utils.js";
         "我希望兼具研究判断与实现能力：找到值得追问的问题，再用研究和代码认真检验。期待交流。",
       "home.heartPrompt": "送上一颗小心心",
       "home.heartLiked": "已收到你的小心心，谢谢！",
+      "home.heartLoading": "正在加载全站点赞数",
+      "home.heartUnavailable": "点赞暂时不可用",
       "home.heartHint": "给我留一颗小心心吧！",
       "home.heartHintLiked": "谢谢你！💗",
+      "home.heartHintLoading": "正在数小心心…",
+      "home.heartHintUnavailable": "点赞计数稍后恢复。",
       "home.newsTitle": "动态！✨",
       "home.newsOneDate": "2026.07",
       "home.newsOne":
@@ -330,7 +338,7 @@ import { createSafeStorage, safeInit } from "./js/utils.js";
   if (page === "home") {
     loadFeature("heart", () =>
       import("./js/heart.js").then(({ initHeart }) =>
-        safeInit("heart", () => initHeart({ storage, getDictionary, subscribeLanguage })),
+        safeInit("heart", () => initHeart({ getDictionary, subscribeLanguage })),
       ),
     );
     loadFeature("terminal", () =>
