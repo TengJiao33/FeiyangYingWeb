@@ -23,6 +23,39 @@ export const initCore = ({ copy, storage, root, body, page }) => {
     });
   };
 
+  const initNavigationPrefetch = () => {
+    const navLinks = [...document.querySelectorAll("[data-nav]")];
+    const prefetched = new Set();
+    const connection = navigator.connection;
+    const shouldPrefetch = !connection?.saveData && connection?.effectiveType !== "2g";
+    if (!shouldPrefetch) return;
+
+    const prefetch = (link) => {
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.href === window.location.href) return;
+      if (prefetched.has(url.href)) return;
+
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.as = "document";
+      hint.href = url.href;
+      document.head.append(hint);
+      prefetched.add(url.href);
+    };
+
+    navLinks.forEach((link) => {
+      link.addEventListener("pointerenter", () => prefetch(link), { passive: true });
+      link.addEventListener("focus", () => prefetch(link), { passive: true });
+    });
+
+    const prefetchAll = () => navLinks.forEach(prefetch);
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(prefetchAll, { timeout: 2000 });
+    } else {
+      window.setTimeout(prefetchAll, 1200);
+    }
+  };
+
   const notify = () => {
     const detail = { language, dictionary: copy[language] || copy.en };
     subscribers.forEach((listener) => listener(detail));
@@ -77,6 +110,7 @@ export const initCore = ({ copy, storage, root, body, page }) => {
   });
 
   applyLanguage(language, false);
+  initNavigationPrefetch();
 
   return {
     getDictionary: () => copy[language] || copy.en,

@@ -19,7 +19,14 @@ const initReveal = ({ root, reduceMotion }) => {
       },
       { rootMargin: "0px 0px -7% 0px", threshold: 0.08 },
     );
-    items.forEach((item) => observer.observe(item));
+    items.forEach((item) => {
+      const bounds = item.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+        item.classList.add("is-visible");
+      } else {
+        observer.observe(item);
+      }
+    });
     root.classList.add("reveal-ready");
   } catch (error) {
     root.classList.remove("reveal-ready");

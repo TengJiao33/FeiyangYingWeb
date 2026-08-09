@@ -65,6 +65,10 @@ for (const page of pages) {
   );
   report((source.match(/<h1(?:\s|>)/g) || []).length === 1, page + ": expected exactly one h1");
   report(!source.includes('href="#"'), page + ': placeholder href="#" is not allowed');
+  report(
+    !source.includes("fonts.googleapis.com") && !source.includes("fonts.gstatic.com"),
+    page + ": external font dependency is not allowed",
+  );
 
   for (const match of source.matchAll(/data-copy(?:-rich)?="([^"]+)"/g)) {
     renderedCopyKeys.add(match[1]);
