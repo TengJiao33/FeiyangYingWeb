@@ -6,6 +6,11 @@ The site is intentionally dependency-free: plain HTML, CSS, and JavaScript. It c
 
 Browser behavior is split into native ES modules. The shared entry initializes each feature independently so that an optional interaction cannot prevent the rest of the page from loading.
 
+Performance-sensitive assets follow two additional rules:
+
+- the external Chinese font stylesheet loads without blocking first paint and retains the existing system-font fallback;
+- homepage figures use responsive AVIF previews with WebP fallbacks, while their links continue to open the original full-resolution PNG files.
+
 The visual system is an editorial research archive rather than a product-style landing page:
 
 - Times New Roman for English and Noto Serif SC for Chinese;

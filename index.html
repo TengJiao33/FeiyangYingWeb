@@ -17,7 +17,15 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="stylesheet" href="./assets/styles.css" />
@@ -78,12 +86,32 @@
           </div>
           <div class="hero-intro-heading">
             <figure class="hero-avatar">
-              <img
-                src="./assets/profile/avatar-bear.jpg"
-                alt="Feiyang Ying's bear avatar"
-                width="640"
-                height="640"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="
+                    ./assets/profile/avatar-bear-160.avif 160w,
+                    ./assets/profile/avatar-bear-240.avif 240w
+                  "
+                  sizes="(max-width: 540px) 68px, 82px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    ./assets/profile/avatar-bear-160.webp 160w,
+                    ./assets/profile/avatar-bear-240.webp 240w
+                  "
+                  sizes="(max-width: 540px) 68px, 82px"
+                />
+                <img
+                  src="./assets/profile/avatar-bear.jpg"
+                  alt="Feiyang Ying's bear avatar"
+                  width="640"
+                  height="640"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </picture>
             </figure>
             <div>
               <p class="hero-greeting" data-copy="home.greeting">Hi,</p>
@@ -316,13 +344,33 @@
             >
               <span class="publication-index">R—01 / FIG. 02</span>
               <span class="publication-image-frame publication-image-frame-wide">
-                <img
-                  src="./assets/publications/ptoc-framework.png"
-                  alt="Five-module PTOC consumer decision-support framework"
-                  width="1156"
-                  height="747"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      ./assets/publications/ptoc-framework-512.avif 512w,
+                      ./assets/publications/ptoc-framework-768.avif 768w
+                    "
+                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      ./assets/publications/ptoc-framework-512.webp 512w,
+                      ./assets/publications/ptoc-framework-768.webp 768w
+                    "
+                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
+                  />
+                  <img
+                    src="./assets/publications/ptoc-framework.png"
+                    alt="Five-module PTOC consumer decision-support framework"
+                    width="1156"
+                    height="747"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  />
+                </picture>
               </span>
             </a>
             <div class="publication-copy">
@@ -364,13 +412,33 @@
             >
               <span class="publication-index">R—02 / FIG. 01</span>
               <span class="publication-image-frame publication-image-frame-tall">
-                <img
-                  src="./assets/publications/cross-platform-framework.png"
-                  alt="Five-stage cross-platform product ranking framework"
-                  width="1518"
-                  height="1323"
-                  loading="lazy"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      ./assets/publications/cross-platform-framework-512.avif 512w,
+                      ./assets/publications/cross-platform-framework-768.avif 768w
+                    "
+                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      ./assets/publications/cross-platform-framework-512.webp 512w,
+                      ./assets/publications/cross-platform-framework-768.webp 768w
+                    "
+                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
+                  />
+                  <img
+                    src="./assets/publications/cross-platform-framework.png"
+                    alt="Five-stage cross-platform product ranking framework"
+                    width="1518"
+                    height="1323"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  />
+                </picture>
               </span>
             </a>
             <div class="publication-copy">

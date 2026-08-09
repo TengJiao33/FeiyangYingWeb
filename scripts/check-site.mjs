@@ -19,6 +19,13 @@ const report = (condition, message) => {
   if (!condition) errors.push(message);
 };
 const escapeRegex = (value) => value.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+const validateLocalReference = (page, pageDirectory, reference) => {
+  if (/^(?:https?:|mailto:|data:|#)/.test(reference)) return;
+  const cleanReference = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
+  if (!cleanReference) return;
+  const target = path.resolve(pageDirectory, cleanReference);
+  report(existsSync(target), page + ": missing local target " + reference);
+};
 
 const walk = (relativeDirectory) => {
   const absoluteDirectory = path.join(root, relativeDirectory);
@@ -73,12 +80,14 @@ for (const page of pages) {
   }
 
   for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const reference = match[1];
-    if (/^(?:https?:|mailto:|data:|#)/.test(reference)) continue;
-    const cleanReference = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
-    if (!cleanReference) continue;
-    const target = path.resolve(pageDirectory, cleanReference);
-    report(existsSync(target), page + ": missing local target " + reference);
+    validateLocalReference(page, pageDirectory, match[1]);
+  }
+
+  for (const match of source.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const candidate of match[1].split(",")) {
+      const reference = candidate.trim().split(/\s+/, 1)[0];
+      validateLocalReference(page, pageDirectory, reference);
+    }
   }
 }
 

@@ -9,6 +9,7 @@ const port = Number.parseInt(process.argv[2] || "4173", 10);
 const host = "127.0.0.1";
 
 const contentTypes = {
+  ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg",

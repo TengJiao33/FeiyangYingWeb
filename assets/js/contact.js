@@ -1,6 +1,7 @@
 export const initContact = ({ body, getDictionary, subscribeLanguage, reduceMotion }) => {
   const contactLabelCanvas = document.querySelector(".contact-labels");
   const contactLabels = contactLabelCanvas ? [...contactLabelCanvas.querySelectorAll(".paper-label")] : [];
+  let contactLayoutFrame = 0;
 
   const hashContactLabel = (value) => {
     let hash = 2166136261;
@@ -107,15 +108,21 @@ export const initContact = ({ body, getDictionary, subscribeLanguage, reduceMoti
     });
   };
 
+  const scheduleContactLayout = () => {
+    if (contactLayoutFrame) return;
+    contactLayoutFrame = window.requestAnimationFrame(() => {
+      contactLayoutFrame = 0;
+      layoutContactLabels();
+    });
+  };
+
   if (contactLabelCanvas) {
-    window.requestAnimationFrame(layoutContactLabels);
+    scheduleContactLayout();
     if ("ResizeObserver" in window) {
-      const contactLayoutObserver = new ResizeObserver(() => {
-        window.requestAnimationFrame(layoutContactLabels);
-      });
+      const contactLayoutObserver = new ResizeObserver(scheduleContactLayout);
       contactLayoutObserver.observe(contactLabelCanvas);
     } else {
-      window.addEventListener("resize", layoutContactLabels, { passive: true });
+      window.addEventListener("resize", scheduleContactLayout, { passive: true });
     }
   }
 

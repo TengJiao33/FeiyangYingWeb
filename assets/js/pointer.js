@@ -51,13 +51,29 @@ export const initPointerEffects = ({ body, finePointer, reduceMotion }) => {
   }
 
   document.querySelectorAll("[data-magnetic]").forEach((node) => {
+    let magneticFrame = 0;
+    let magneticRect = null;
+    let magneticX = 0;
+    let magneticY = 0;
+
+    const renderMagnetic = () => {
+      magneticFrame = 0;
+      node.style.transform = `translate(${magneticX * 0.08}px, ${magneticY * 0.1}px)`;
+    };
+
+    node.addEventListener("pointerenter", () => {
+      magneticRect = node.getBoundingClientRect();
+    });
     node.addEventListener("pointermove", (event) => {
-      const rect = node.getBoundingClientRect();
-      const x = event.clientX - (rect.left + rect.width / 2);
-      const y = event.clientY - (rect.top + rect.height / 2);
-      node.style.transform = `translate(${x * 0.08}px, ${y * 0.1}px)`;
+      magneticRect ||= node.getBoundingClientRect();
+      magneticX = event.clientX - (magneticRect.left + magneticRect.width / 2);
+      magneticY = event.clientY - (magneticRect.top + magneticRect.height / 2);
+      if (!magneticFrame) magneticFrame = window.requestAnimationFrame(renderMagnetic);
     });
     node.addEventListener("pointerleave", () => {
+      if (magneticFrame) window.cancelAnimationFrame(magneticFrame);
+      magneticFrame = 0;
+      magneticRect = null;
       node.style.transform = "";
     });
   });

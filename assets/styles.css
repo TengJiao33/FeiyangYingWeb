@@ -472,6 +472,11 @@ main,
   object-fit: cover;
 }
 
+.hero-avatar picture,
+.publication-image-frame picture {
+  display: contents;
+}
+
 .hero-copy {
   position: relative;
   z-index: 2;
