@@ -1,9 +1,7 @@
 export const initHeart = ({ getDictionary, subscribeLanguage }) => {
   const button = document.querySelector("[data-heart-button]");
   const count = button?.querySelector("[data-heart-count]");
-  const icon = button?.querySelector(".profile-heart-icon");
-  const hint = document.querySelector("[data-heart-hint]");
-  if (!button || !count || !icon) return;
+  if (!button || !count) return;
 
   let state = { count: 0, liked: false, status: "loading" };
 
@@ -18,22 +16,13 @@ export const initHeart = ({ getDictionary, subscribeLanguage }) => {
         : state.liked
           ? dictionary["home.heartLiked"]
           : dictionary["home.heartPrompt"];
-    const hintText = unavailable
-      ? dictionary["home.heartHintUnavailable"]
-      : loading
-        ? dictionary["home.heartHintLoading"]
-        : state.liked
-          ? dictionary["home.heartHintLiked"]
-          : dictionary["home.heartHint"];
     count.textContent = loading ? "…" : unavailable ? "—" : String(state.count);
-    icon.textContent = state.liked ? "♥" : "♡";
-    if (hint) hint.textContent = hintText;
     button.classList.toggle("is-liked", state.liked);
     button.classList.toggle("is-unavailable", unavailable);
     button.disabled = loading || unavailable;
     button.setAttribute("aria-busy", String(loading));
     button.setAttribute("aria-pressed", String(state.liked));
-    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-label", [label, count.textContent].join(" · "));
     button.title = label;
   };
 

@@ -40,9 +40,33 @@ const resolveRequest = (requestUrl) => {
   return existsSync(target) && statSync(target).isFile() ? target : null;
 };
 
+// Keep preview likes on this loopback server, separate from the deployed counter.
+const configured = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL) &&
+  (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN);
+const previewId = Date.now().toString(36);
+let previewLikes = 0;
+
+const previewHeart = (request, response) => {
+  if (!["GET", "POST"].includes(request.method)) return response.writeHead(405).end();
+  const post = request.method === "POST";
+  if (post && request.headers.origin !== `http://${request.headers.host}`) {
+    return response.writeHead(403).end();
+  }
+  const cookie = `fy-preview-like=${previewId}`;
+  const liked = request.headers.cookie?.split(/;\s*/).includes(cookie) ?? false;
+  const added = post && !liked;
+  if (added) {
+    previewLikes++;
+    response.setHeader("Set-Cookie", `${cookie}; HttpOnly; SameSite=Strict; Path=/api/heart`);
+  }
+  response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+  response.end(JSON.stringify({ count: previewLikes, liked: liked || added, added }));
+};
+
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url || "/", "http://localhost").pathname;
   if (pathname === "/api/heart") {
+    if (!configured) return previewHeart(request, response);
     await heartHandler(request, response);
     return;
   }

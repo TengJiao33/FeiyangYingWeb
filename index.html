@@ -5,73 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="The personal research archive of Feiyang Ying, an undergraduate researcher working on language-model representations, evaluation, and reliable AI systems."
+      content="Feiyang Ying is an undergraduate at Chongqing University interested in natural language processing, representation learning, multi-agent collaboration and communication, and AI agents for scientific research."
     />
-    <meta name="theme-color" content="#f2f3f4" />
-    <title>Feiyang Ying — Research Archive</title>
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-    <link rel="stylesheet" href="./assets/fonts/noto-serif-sc.css" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <title>Feiyang Ying</title>
+    <link rel="stylesheet" href="./assets/fonts/type.css?v=2e0cb0aae23e" />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./assets/styles.css" />
-    <script src="./assets/app.js" type="module"></script>
+    <link rel="stylesheet" href="./assets/styles.css?v=a3b6e098178d" />
+    <link rel="stylesheet" href="./assets/home.css?v=0db2b9eabdce" />
+    <script src="./assets/app.js?v=bb719fc51efb" type="module"></script>
   </head>
   <body data-page="home">
-    <div class="cursor-tracker" data-cursor aria-hidden="true">
-      <span data-cursor-label></span>
-    </div>
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <aside class="folio-rail" aria-hidden="true">
-      <span class="folio-name">FEIYANG YING / 应飞扬</span>
-      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
-    </aside>
 
     <header class="site-header">
       <div class="header-inner">
-        <div class="header-language-control">
-          <span>LANGUAGE / 语言</span>
-          <div class="language-switch" role="group" aria-label="Language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <span>/</span>
-            <button type="button" data-language="cn" aria-pressed="false">CN</button>
-          </div>
-        </div>
         <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="./" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
-            <span>00</span><b data-copy="nav.home">Index</b>
+          <a href="./" data-nav="home" data-language-link>
+            <span data-copy="nav.home">Home</span>
           </a>
-          <a href="./research/" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
-            <span>01</span><b data-copy="nav.research">Research</b>
+          <a href="./research/" data-nav="research" data-language-link>
+            <span data-copy="nav.research">Research</span>
           </a>
-          <a href="./projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
-            <span>02</span><b data-copy="nav.projects">Projects</b>
+          <a href="./projects/" data-nav="projects" data-language-link>
+            <span data-copy="nav.projects">Projects</span>
           </a>
-          <a href="./notes/" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
-            <span>03</span><b data-copy="nav.notes">Notes</b>
+          <a href="#experience" data-nav="experience" data-language-link>
+            <span data-copy="nav.experience">Experience</span>
+          </a>
+          <a href="#awards" data-nav="awards" data-language-link>
+            <span data-copy="nav.awards">Awards</span>
           </a>
         </nav>
+        <div class="language-switch" role="group" aria-label="Language / 语言">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="zh-CN" data-language="cn" aria-pressed="false">中文</button>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="hero editorial-shell">
-        <div class="hero-copy" data-reveal>
-          <div class="profile-heart-widget">
-            <button
-              class="profile-heart"
-              type="button"
-              aria-label="Send a heart"
-              aria-pressed="false"
-              data-heart-button
-            >
-              <span class="profile-heart-icon" aria-hidden="true">♡</span>
-              <span class="profile-heart-count" data-heart-count>0</span>
-            </button>
-            <span class="profile-heart-hint" data-heart-hint>Leave a little heart!</span>
-          </div>
-          <div class="hero-intro-heading">
+      <div class="academic-index editorial-shell">
+        <aside class="profile">
+          <div class="profile-photo">
             <figure class="hero-avatar">
               <picture>
                 <source
@@ -80,7 +59,7 @@
                     ./assets/profile/avatar-bear-160.avif 160w,
                     ./assets/profile/avatar-bear-240.avif 240w
                   "
-                  sizes="(max-width: 540px) 68px, 82px"
+                  sizes="(max-width: 620px) 74px, (max-width: 860px) 94px, 136px"
                 />
                 <source
                   type="image/webp"
@@ -88,7 +67,7 @@
                     ./assets/profile/avatar-bear-160.webp 160w,
                     ./assets/profile/avatar-bear-240.webp 240w
                   "
-                  sizes="(max-width: 540px) 68px, 82px"
+                  sizes="(max-width: 620px) 74px, (max-width: 860px) 94px, 136px"
                 />
                 <img
                   src="./assets/profile/avatar-bear.jpg"
@@ -100,131 +79,37 @@
                 />
               </picture>
             </figure>
-            <div>
-              <p class="hero-greeting" data-copy="home.greeting">Hi,</p>
-              <h1 class="hero-lead" data-copy="home.introTitle">I'm Feiyang.</h1>
-            </div>
+            <button type="button" class="profile-heart" data-heart-button disabled
+              aria-label="Send a heart" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.6 5.9c-2.2-2.3-5.8-2.3-8 0L12 6.6l-.6-.7a5.5 5.5 0 0 0-8 0c-2 2.2-2 5.7.1 8L12 22l8.5-8.1c2.1-2.3 2.1-5.8.1-8Z"/></svg>
+              <span data-heart-count>…</span>
+            </button>
           </div>
-          <p class="hero-motto" lang="zh-CN">保持变化，保持探索，保持思考。</p>
-          <div class="hero-biography">
-            <p class="hero-origin" data-copy="home.bioOne">
-              I am an undergraduate in Data Science and Big Data Technology at Chongqing University, originally
-              from Danyang, Jiangsu.
+          <div class="profile-info">
+            <h1 class="latin-title">Feiyang Ying <span lang="zh-CN">应飞扬</span></h1>
+            <p class="profile-motto" lang="zh-CN">保持变化，保持探索，保持思考。</p>
+            <p class="profile-school">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 1 6v2h22V6L12 1.5ZM3 9.5h3.5v8H3zm7.25 0h3.5v8h-3.5zm7.25 0H21v8h-3.5zM2.5 19h19l1.5 3H1z"/><circle cx="12" cy="5.5" r="1.25" fill="var(--paper)"/></svg>
+              <span data-copy="home.school">Chongqing University</span>
             </p>
-            <p class="hero-research-fields" data-copy-rich="home.bioFields">
-              My interests currently sit around
-              <span class="research-term term-blue">Natural Language Processing</span>,
-              <span class="research-term term-teal">Large Language Models</span>,
-              <span class="research-term term-plum">Model Behavior &amp; Evaluation</span>, and
-              <span class="research-term term-blue">Reliable AI Systems</span>.
-            </p>
-            <p class="hero-closing" data-copy="home.bioTwo">
-              I want to pair research judgment with the ability to build: choosing worthwhile questions, then
-              testing them carefully in research and code. I am always happy to connect.
+            <p class="profile-degree">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 12 5-12 5L0 8l12-5ZM5 12l7 3 7-3v5.5A12 12 0 0 1 5 17.5ZM2 10.8l1.6.65V16l.85 3H1.2l.8-3Z"/></svg>
+              <span data-copy="home.degree">Undergraduate in Data Science and Big Data Technology</span>
             </p>
           </div>
-          <section class="hero-news" aria-labelledby="home-news-title">
-            <header>
-              <h2 id="home-news-title" data-copy="home.newsTitle">News! ✨</h2>
-            </header>
-            <ol class="hero-news-list">
-              <li>
-                <time datetime="2026-07" data-copy="home.newsOneDate">2026.07</time>
-                <p data-copy-rich="home.newsOne">
-                  📝 Revising our PTOC paper after a minor-revision decision from
-                  <strong class="news-focus">IPM</strong>.
-                </p>
-              </li>
-              <li>
-                <time datetime="2026-05" data-copy="home.newsTwoDate">2026.05</time>
-                <p data-copy-rich="home.newsTwo">
-                  💻 Won <strong class="news-focus">Provincial First Prize</strong> in the Chinese Collegiate
-                  Computing Competition (4C)!
-                </p>
-              </li>
-              <li>
-                <time datetime="2026" data-copy="home.newsThreeDate">2026</time>
-                <p data-copy-rich="home.newsThree">
-                  🔍 Our cross-platform ranking paper is under review at
-                  <strong class="news-focus">AEI</strong>.
-                </p>
-              </li>
-              <li>
-                <time datetime="2025-10" data-copy="home.newsFourDate">2025.10</time>
-                <p data-copy-rich="home.newsFour">
-                  🏅 Received the <strong class="news-focus">National Scholarship</strong>!
-                </p>
-              </li>
-              <li>
-                <time datetime="2025-03" data-copy="home.newsFiveDate">2025.03</time>
-                <p data-copy-rich="home.newsFive">
-                  🏆 Won <strong class="news-focus">First Prize</strong> in the National English Competition
-                  for College Students!
-                </p>
-              </li>
-            </ol>
-          </section>
-        </div>
-
-        <div class="hero-code" data-reveal>
-          <div
-            class="terminal-window"
-            aria-label="Computational profile terminal"
-            data-terminal-demo
-          >
-            <div class="terminal-bar">
-              <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>feiyang — PowerShell</span>
-            </div>
-            <div class="terminal-body">
-              <p class="terminal-command terminal-command-demo">
-                <strong>visitor@feiyang.dev:~$</strong>
-                <span class="terminal-command-entry">
-                  <span data-terminal-command>whoami</span><span class="terminal-demo-caret" aria-hidden="true"></span>
-                  <span class="terminal-demo-pointer" aria-hidden="true">
-                    <svg viewBox="0 0 22 28" focusable="false">
-                      <path
-                        d="M2.1 1.7v20.1l5.1-4.8 4 9 4.2-1.9-4-8.8h7.3L2.1 1.7Z"
-                        fill="#f8fafb"
-                        stroke="#123b6d"
-                        stroke-linejoin="round"
-                        stroke-width="1.7"
-                      />
-                    </svg>
-                  </span>
-                </span>
-              </p>
-              <div class="terminal-output" data-terminal-output aria-live="polite">
-                <p><span>Name</span><i>:</i><b class="terminal-value"><strong>Feiyang Ying</strong></b></p>
-                <p><span>Role</span><i>:</i><b class="terminal-value">Undergraduate Researcher</b></p>
-                <p><span>Study</span><i>:</i><b class="terminal-value">Chongqing University</b></p>
-                <p><span>Code</span><i>:</i><b class="terminal-value">Python / C++ / TypeScript</b></p>
-                <p><span>Focus</span><i>:</i><b class="terminal-value"><strong>NLP × Reliable Systems</strong></b></p>
-                <p><span>Work</span><i>:</i><b class="terminal-value">02 papers / 01 project</b></p>
-              </div>
-              <form class="terminal-command terminal-command-last" data-terminal-form>
-                <label for="terminal-input">visitor@feiyang.dev:~$</label>
-                <input
-                  id="terminal-input"
-                  type="text"
-                  inputmode="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  aria-label="Enter a terminal command"
-                  data-terminal-input
-                />
-              </form>
-              <div class="terminal-hint" aria-label="Try terminal commands">
-                <span class="terminal-hint-prompt" aria-hidden="true">
-                  <strong>try</strong><span>@feiyang</span>:~$
-                </span>
-                <span class="terminal-hint-commands">
-                  <button type="button" data-terminal-shortcut="whoami" aria-pressed="true">whoami</button>
-                  <button type="button" data-terminal-shortcut="route">route</button>
-                  <button type="button" data-terminal-shortcut="runtime">runtime</button>
-                </span>
-              </div>
-            </div>
+          <div class="profile-links">
+            <a class="latin-title" href="mailto:feiyangying03@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 4h17A2.5 2.5 0 0 1 23 6.5V7l-11 7L1 7v-.5A2.5 2.5 0 0 1 3.5 4ZM1 9l11 7 11-7v8.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 17.5Z"/></svg>
+              feiyangying03@gmail.com
+            </a>
+            <a class="on-paper" href="https://github.com/TengJiao33" target="_blank" rel="noreferrer">
+              <img src="./assets/icons/github.svg" alt="" width="18" height="18" />
+              <span>GitHub / TengJiao33</span>
+            </a>
+            <button type="button" data-print-cv hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h14v4H5zM3 7.5h18a2 2 0 0 1 2 2V17h-4v5H5v-5H1V9.5a2 2 0 0 1 2-2ZM7 14v6h10v-6Zm11-4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg>
+              <span data-copy="home.print">Print CV</span>
+            </button>
           </div>
           <div class="contact-labels" aria-label="Contact methods">
             <a
@@ -234,8 +119,8 @@
               rel="noreferrer"
               aria-label="GitHub: TengJiao33"
               data-tooltip="GitHub · TengJiao33"
-              data-cursor-text="OPEN"
             >
+              <span class="label-sheet" aria-hidden="true"></span>
               <img src="./assets/icons/github.svg" alt="" width="34" height="34" />
             </a>
             <a
@@ -243,8 +128,8 @@
               href="mailto:feiyangying03@gmail.com"
               aria-label="Email: feiyangying03@gmail.com"
               data-tooltip="Gmail · feiyangying03@gmail.com"
-              data-cursor-text="MAIL"
             >
+              <span class="label-sheet" aria-hidden="true"></span>
               <img
                 src="./assets/icons/gmail-official.svg"
                 alt=""
@@ -257,9 +142,9 @@
               href="mailto:yingfeiyang0512@163.com"
               aria-label="163 Mail: yingfeiyang0512@163.com"
               data-tooltip="163 Mail · yingfeiyang0512@163.com"
-              data-cursor-text="MAIL"
             >
-              <img src="./assets/icons/163-mail-official.png" alt="" width="141" height="30" />
+              <span class="label-sheet" aria-hidden="true"></span>
+              <img src="./assets/icons/163-mail.svg" alt="" width="62" height="32" />
             </a>
             <button
               class="paper-label contact-qq"
@@ -272,8 +157,8 @@
               data-contact-image="./assets/contact-qr/qq.jpg"
               data-contact-platform="qq"
               data-tooltip="QQ · Scan QR"
-              data-cursor-text="SCAN"
             >
+              <span class="label-sheet" aria-hidden="true"></span>
               <img src="./assets/icons/qq.svg" alt="" width="34" height="34" />
             </button>
             <button
@@ -287,8 +172,8 @@
               data-contact-image="./assets/contact-qr/wechat.jpg"
               data-contact-platform="wechat"
               data-tooltip="WeChat · Scan QR"
-              data-cursor-text="SCAN"
             >
+              <span class="label-sheet" aria-hidden="true"></span>
               <img src="./assets/icons/wechat.svg" alt="" width="34" height="34" />
             </button>
             <button
@@ -302,163 +187,164 @@
               data-contact-image="./assets/contact-qr/xiaohongshu.jpg"
               data-contact-platform="xiaohongshu"
               data-tooltip="Xiaohongshu · Scan QR"
-              data-cursor-text="SCAN"
             >
-              <img src="./assets/icons/xiaohongshu-official.png" alt="" width="34" height="34" />
+              <span class="label-sheet" aria-hidden="true"></span>
+              <img src="./assets/icons/xiaohongshu.svg" alt="" width="48" height="20" />
             </button>
           </div>
-        </div>
-      </section>
+        </aside>
 
-      <section class="archive-section publication-section editorial-shell">
-        <header class="publication-index-strip" data-reveal>
-          <span class="publication-section-number">01 /</span>
-          <h2 data-copy="home.researchHeading">Publications &amp; research</h2>
-          <p class="publication-index-meta" data-copy="home.researchIndexMeta">
-            02 first-author manuscripts · 64,041 reviews · National project
-          </p>
-        </header>
+        <div class="profile-content">
+          <section class="profile-intro" aria-labelledby="intro">
+            <h2 id="intro"><span data-copy="home.greeting">Hi,</span> <span data-copy="home.introTitle">I'm Feiyang.</span></h2>
+            <p data-copy-rich="home.bioOne">Originally from Danyang, Jiangsu, I’m an undergraduate at Chongqing University majoring in Data Science and Big Data Technology. I was fortunate to have <a href="https://faculty.cqu.edu.cn/HonggangPeng/en/index.htm" target="_blank" rel="noreferrer">Honggang&nbsp;Peng</a> as my first research mentor.</p>
+            <p data-copy-rich="home.bioFields">My earlier work focused on <span class="research-term term-blue">Natural Language Processing</span> and <span class="research-term term-teal">Representation Learning</span>. More recently, I’ve become interested in <span class="research-term term-blue">Multi-Agent Collaboration &amp; Communication</span> and <span class="research-term term-teal">AI Agents for Scientific Research</span>.</p>
+          </section>
 
-        <div class="work-list">
-          <article class="publication-row" data-reveal>
-            <a
-              class="publication-visual"
-              href="./assets/publications/ptoc-framework.png"
-              target="_blank"
-              rel="noopener"
-              data-cursor-text="VIEW"
-              aria-label="Open the full PTOC framework figure"
-            >
-              <span class="publication-index">R—01 / FIG. 02</span>
-              <span class="publication-image-frame publication-image-frame-wide">
+          <section class="news" aria-labelledby="news">
+            <header class="index-heading">
+              <h2 id="news" data-copy="home.newsTitle">News!</h2>
+            </header>
+            <ol class="news-list">
+              <li>
+                <time datetime="2026-12">2026.12</time>
+                <p>
+                  <span class="news-emoji" aria-hidden="true">🎉</span>
+                  <span data-copy-rich="home.newsInnovation">Our national undergraduate research project was rated <strong class="news-focus">Excellent</strong>!</span>
+                </p>
+              </li>
+              <li>
+                <time datetime="2026-05">2026.05</time>
+                <p>
+                  <span class="news-emoji" aria-hidden="true">💻</span>
+                  <span data-copy-rich="home.newsComputing">I led our team to <strong class="news-focus">First Prize</strong> in the Chongqing round of the Chinese Collegiate Computing Competition (4C)!</span>
+                </p>
+              </li>
+              <li>
+                <time datetime="2025-10">2025.10</time>
+                <p>
+                  <span class="news-emoji" aria-hidden="true">🏅</span>
+                  <span data-copy-rich="home.newsScholarship">Received the <strong class="news-focus">National Scholarship</strong>!</span>
+                </p>
+              </li>
+              <li>
+                <time datetime="2025-03">2025.03</time>
+                <p>
+                  <span class="news-emoji" aria-hidden="true">🏆</span>
+                  <span data-copy-rich="home.newsEnglish">Won <strong class="news-focus">First Prize</strong> in the National English Competition for College Students!</span>
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <section aria-labelledby="research">
+            <header class="index-heading">
+              <h2 id="research"><a href="./research/" data-language-link data-copy="nav.research">Research</a></h2>
+            </header>
+            <article class="paper-entry">
+              <h3 class="paper-title latin-title"><a href="./research/#cross-platform" data-language-link>A representation-debiased multi-attribute decision-making framework: Mining cross-platform online reviews for consumer decision support</a></h3>
+              <a class="paper-thumb" href="./assets/publications/cross-platform-framework.png" target="_blank" rel="noreferrer">
                 <picture>
-                  <source
-                    type="image/avif"
-                    srcset="
-                      ./assets/publications/ptoc-framework-512.avif 512w,
-                      ./assets/publications/ptoc-framework-768.avif 768w
-                    "
-                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
-                  />
-                  <source
-                    type="image/webp"
-                    srcset="
-                      ./assets/publications/ptoc-framework-512.webp 512w,
-                      ./assets/publications/ptoc-framework-768.webp 768w
-                    "
-                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
-                  />
-                  <img
-                    src="./assets/publications/ptoc-framework.png"
-                    alt="Five-module PTOC consumer decision-support framework"
-                    width="1156"
-                    height="747"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                  />
+                  <source type="image/avif" srcset="./assets/publications/cross-platform-framework-512.avif 512w, ./assets/publications/cross-platform-framework-768.avif 768w" sizes="(max-width: 620px) 36vw, (max-width: 860px) 23vw, min(15vw, 184px)" />
+                  <source type="image/webp" srcset="./assets/publications/cross-platform-framework-512.webp 512w, ./assets/publications/cross-platform-framework-768.webp 768w" sizes="(max-width: 620px) 36vw, (max-width: 860px) 23vw, min(15vw, 184px)" />
+                  <img src="./assets/publications/cross-platform-framework.png" width="1518" height="1323" alt="Cross-platform product ranking framework" data-figure="figure.cross" decoding="async" />
                 </picture>
-              </span>
-            </a>
-            <div class="publication-copy">
-              <h3 class="latin-title">
-                Prospect trade-off comparison framework: Mining online reviews for consumer decision support
-              </h3>
-              <p class="publication-authors">
-                <strong>Feiyang Ying</strong><sup>1</sup>, Honggang Peng<sup>2,*</sup>,
-                Jianqiang Wang<sup>3</sup>, Xiaokang Wang<sup>4</sup>
-              </p>
-              <div class="publication-venue">
-                <strong>Information Processing &amp; Management</strong>
-                <small>IPM · Minor revision</small>
+              </a>
+              <div class="paper-info">
+                <p class="publication-authors latin-title">
+                  <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+                  </span>, Bo&nbsp;Deng, Jiahui&nbsp;Liu, Xianghui&nbsp;Lyu,
+                  <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+                  </span>, Jianqiang&nbsp;Wang, Xiaokang&nbsp;Wang
+                </p>
+                <p class="paper-status" data-copy="home.adveiStatus">Revision submitted to ADVEI</p>
               </div>
-              <p class="publication-summary" data-copy="home.paperOneSummary">
-                Extracts aspect–opinion–sentiment structures with a QLoRA-adapted Qwen model, then models
-                compensatory consumer trade-offs for decision support.
-              </p>
-              <!-- Add verified href values and remove aria-disabled after the paper is public. -->
-              <nav class="publication-resources" aria-label="PTOC paper resources">
-                <a data-paper-resource="doi" target="_blank" rel="noopener" aria-disabled="true">
-                  DOI <span aria-hidden="true">↗</span>
-                </a>
-                <a data-paper-resource="pdf" aria-disabled="true">
-                  PDF <span aria-hidden="true">↓</span>
-                </a>
-              </nav>
-            </div>
-          </article>
-
-          <article class="publication-row" data-reveal>
-            <a
-              class="publication-visual"
-              href="./assets/publications/cross-platform-framework.png"
-              target="_blank"
-              rel="noopener"
-              data-cursor-text="VIEW"
-              aria-label="Open the full cross-platform product ranking framework figure"
-            >
-              <span class="publication-index">R—02 / FIG. 01</span>
-              <span class="publication-image-frame publication-image-frame-tall">
+            </article>
+            <article class="paper-entry">
+              <h3 class="paper-title latin-title"><a href="./research/#ptoc" data-language-link>Prospect trade-off comparison framework: Mining online reviews for consumer decision support</a></h3>
+              <a class="paper-thumb" href="./assets/publications/ptoc-framework.png" target="_blank" rel="noreferrer">
                 <picture>
-                  <source
-                    type="image/avif"
-                    srcset="
-                      ./assets/publications/cross-platform-framework-512.avif 512w,
-                      ./assets/publications/cross-platform-framework-768.avif 768w
-                    "
-                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
-                  />
-                  <source
-                    type="image/webp"
-                    srcset="
-                      ./assets/publications/cross-platform-framework-512.webp 512w,
-                      ./assets/publications/cross-platform-framework-768.webp 768w
-                    "
-                    sizes="(max-width: 860px) calc(100vw - 48px), 30vw"
-                  />
-                  <img
-                    src="./assets/publications/cross-platform-framework.png"
-                    alt="Five-stage cross-platform product ranking framework"
-                    width="1518"
-                    height="1323"
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                  />
+                  <source type="image/avif" srcset="./assets/publications/ptoc-framework-512.avif 512w, ./assets/publications/ptoc-framework-768.avif 768w" sizes="(max-width: 620px) 36vw, (max-width: 860px) 23vw, min(15vw, 184px)" />
+                  <source type="image/webp" srcset="./assets/publications/ptoc-framework-512.webp 512w, ./assets/publications/ptoc-framework-768.webp 768w" sizes="(max-width: 620px) 36vw, (max-width: 860px) 23vw, min(15vw, 184px)" />
+                  <img src="./assets/publications/ptoc-framework.png" width="1156" height="747" alt="PTOC consumer decision-support framework" data-figure="figure.ptoc" decoding="async" />
                 </picture>
-              </span>
-            </a>
-            <div class="publication-copy">
-              <h3 class="latin-title">
-                Mining cross-platform online reviews for consumer decision support: A representation-debiased
-                SAGE-TODIM framework
-              </h3>
-              <p class="publication-authors">
-                <strong>Feiyang Ying</strong><sup>1</sup>, Bo Deng<sup>1</sup>, Jiahui Liu<sup>2</sup>,
-                Xianghui Lyu<sup>2</sup>, Honggang Peng<sup>2,*</sup>, Jianqiang Wang<sup>3</sup>,
-                Xiaokang Wang<sup>4</sup>
-              </p>
-              <div class="publication-venue">
-                <strong>Advanced Engineering Informatics</strong>
-                <small>AEI · Under review</small>
+              </a>
+              <div class="paper-info">
+                <p class="publication-authors latin-title">
+                  <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+                  </span>,
+                  <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+                  </span>, Jianqiang&nbsp;Wang, Xiaokang&nbsp;Wang
+                </p>
+                <p class="paper-status" data-copy="home.ipmStatus">Revision submitted to IPM</p>
               </div>
-              <p class="publication-summary" data-copy="home.paperTwoSummary">
-                Probes platform signals in review representations, removes their linear directions with LEACE,
-                and aligns cross-platform semantics before ranking.
-              </p>
-              <!-- Add verified href values and remove aria-disabled after the paper is public. -->
-              <nav class="publication-resources" aria-label="Cross-platform paper resources">
-                <a data-paper-resource="doi" target="_blank" rel="noopener" aria-disabled="true">
-                  DOI <span aria-hidden="true">↗</span>
-                </a>
-                <a data-paper-resource="pdf" aria-disabled="true">
-                  PDF <span aria-hidden="true">↓</span>
-                </a>
-              </nav>
+            </article>
+            <article class="paper-entry">
+              <h3 class="paper-title latin-title"><a href="./research/#qar" data-language-link>Quantile-Anchored Refinement and Balanced Cumulative Learning for Imbalanced Ordinal Classification</a></h3>
+              <a class="paper-thumb" href="./assets/publications/qar-mechanism.png" target="_blank" rel="noreferrer">
+                <img src="./assets/publications/qar-mechanism.png" width="1800" height="910" alt="How QAR preserves quantile decisions" data-figure="figure.qar" decoding="async" />
+              </a>
+              <div class="paper-info">
+                <p class="publication-authors latin-title">
+                  <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+                  </span>, Bo&nbsp;Deng, Xiaokang&nbsp;Wang, Jianqiang&nbsp;Wang,
+                  <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                    <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+                  </span>
+                </p>
+                <p class="paper-status">
+                  <span data-copy="home.qarStatus">Submitted to Pattern Recognition</span>
+                  <a href="https://github.com/TengJiao33/QAR" target="_blank" rel="noreferrer" data-copy="common.code">Code</a>
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <section id="software" aria-labelledby="projects">
+            <header class="index-heading">
+              <h2 id="projects"><a href="./projects/" data-language-link data-copy="nav.projects">Projects</a></h2>
+            </header>
+            <article class="software-entry">
+              <h3 class="latin-title"><a href="https://github.com/TengJiao33/AetherWeave" target="_blank" rel="noreferrer">AetherWeave</a></h3>
+              <p data-copy="projects.aetherBody">Simulates drone fleets and displays their routes and schedules in 3D.</p>
+            </article>
+            <article class="software-entry">
+              <h3 class="latin-title"><a href="https://github.com/TengJiao33/ChemVellum" target="_blank" rel="noreferrer">ChemVellum</a></h3>
+              <p data-copy="projects.chemvellumBody">Helps AI agents trace claims in chemistry reviews back to their sources.</p>
+            </article>
+          </section>
+
+          <section aria-labelledby="experience">
+            <header class="index-heading">
+              <h2 id="experience" data-copy="nav.experience">Experience</h2>
+            </header>
+            <div class="record">
+              <span>2025–2026</span>
+              <div>
+                <h3><a href="./research/#innovation" data-language-link data-copy="home.innovation">National Undergraduate Innovation Training Program</a></h3>
+                <p data-copy="home.lead">Project lead · Consumer decision support using reviews from multiple platforms</p>
+              </div>
             </div>
-          </article>
+          </section>
+
+          <section aria-labelledby="awards">
+            <header class="index-heading">
+              <h2 id="awards" data-copy="nav.awards">Awards</h2>
+            </header>
+            <ul class="distinctions">
+              <li><time datetime="2026-12">2026.12</time><span data-copy="home.outstanding">Excellent at final review, National Undergraduate Innovation Training Program</span></li>
+              <li><time datetime="2026-05">2026.05</time><span data-copy="home.computing">First Prize, Chinese Collegiate Computing Competition (Chongqing)</span></li>
+              <li><time datetime="2025-10">2025.10</time><span data-copy="home.scholarship">National Scholarship</span></li>
+              <li><time datetime="2025-03">2025.03</time><span data-copy="home.english">First Prize, National English Competition for College Students</span></li>
+            </ul>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
 
     <div class="contact-qr-modal" data-contact-qr-modal aria-hidden="true" hidden>
@@ -494,11 +380,17 @@
       </section>
     </div>
 
-    <footer class="site-footer">
-      <div class="editorial-shell footer-inner">
-        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
-        <p data-copy="footer.note">Questions, evidence, systems.</p>
+    <dialog class="figure-viewer" aria-labelledby="figure-name">
+      <div class="figure-toolbar">
+        <span id="figure-name"></span>
+        <a target="_blank" rel="noreferrer" data-copy="figure.original">Original image</a>
+        <button type="button" aria-label="Close figure" autofocus>×</button>
       </div>
-    </footer>
+      <div class="figure-viewport">
+        <button type="button" aria-pressed="false" aria-label="Zoom into figure">
+          <img alt="" />
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

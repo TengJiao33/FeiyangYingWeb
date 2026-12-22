@@ -1,8 +1,9 @@
-export const initCore = ({ copy, storage, root, body, page }) => {
+export const initCore = ({ copy, storage, root, page }) => {
   const titleNode = document.querySelector("title");
   const descriptionNode = document.querySelector('meta[name="description"]');
   const languageButtons = [...document.querySelectorAll("[data-language]")];
   const languageLinks = [...document.querySelectorAll("[data-language-link]")];
+  const navLinks = [...document.querySelectorAll("[data-nav]")];
   const subscribers = new Set();
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
   const savedLanguage = storage.get("fy-language");
@@ -24,7 +25,6 @@ export const initCore = ({ copy, storage, root, body, page }) => {
   };
 
   const initNavigationPrefetch = () => {
-    const navLinks = [...document.querySelectorAll("[data-nav]")];
     const prefetched = new Set();
     const connection = navigator.connection;
     const shouldPrefetch = !connection?.saveData && connection?.effectiveType !== "2g";
@@ -32,7 +32,8 @@ export const initCore = ({ copy, storage, root, body, page }) => {
 
     const prefetch = (link) => {
       const url = new URL(link.href, window.location.href);
-      if (url.origin !== window.location.origin || url.href === window.location.href) return;
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+      url.hash = "";
       if (prefetched.has(url.href)) return;
 
       const hint = document.createElement("link");
@@ -100,14 +101,17 @@ export const initCore = ({ copy, storage, root, body, page }) => {
     button.addEventListener("click", () => applyLanguage(button.dataset.language));
   });
 
-  document.querySelectorAll("[data-current-year]").forEach((node) => {
-    node.textContent = String(new Date().getFullYear());
-  });
-
-  const navPage = body.dataset.navPage || (page === "note" ? "notes" : page);
-  document.querySelectorAll("[data-nav]").forEach((link) => {
-    if (link.dataset.nav === navPage) link.setAttribute("aria-current", "page");
-  });
+  const updateCurrentLink = () => {
+    const hash = window.location.hash;
+    const section = page === "home" && hash && navLinks.find((link) => link.hash === hash);
+    for (const link of navLinks) {
+      if (link === section) link.setAttribute("aria-current", "location");
+      else if (!section && link.dataset.nav === page) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  window.addEventListener("hashchange", updateCurrentLink);
+  updateCurrentLink();
 
   applyLanguage(language, false);
   initNavigationPrefetch();

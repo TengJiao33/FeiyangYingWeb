@@ -1,4 +1,4 @@
-# Feiyang Ying — Personal Research Archive
+# Feiyang Ying
 
 A bilingual, research-first personal website for Feiyang Ying (应飞扬).
 
@@ -6,18 +6,21 @@ The site is intentionally dependency-free: plain HTML, CSS, and JavaScript. It c
 
 Browser behavior is split into native ES modules. The shared entry initializes each feature independently so that an optional interaction cannot prevent the rest of the page from loading.
 
-Performance-sensitive assets follow two additional rules:
+The homepage pairs a compact profile with news, research, open-source projects, experience and honors.
+It uses locally hosted Google Sans for Latin text and numerals, with Noto Sans SC for Chinese.
+The site opens in English and remembers the language selection. The profile includes a heart counter
+and six contact labels. Both the homepage and the research page show each paper’s main figure.
+Click a figure to open it, then click any region to zoom. Escape closes the viewer.
 
-- the external Chinese font stylesheet loads without blocking first paint and retains the existing system-font fallback;
-- homepage figures use responsive AVIF previews with WebP fallbacks, while their links continue to open the original full-resolution PNG files.
+Contact marks are local SVGs. The paper rotates separately from the artwork.
+The red 163 mark is a custom shorthand for the mail link. The Xiaohongshu wordmark comes from
+[Simple Icons 14.0.0](https://app.unpkg.com/simple-icons%4014.0.0/files/icons/xiaohongshu.svg)
+with a tighter viewBox and a red fill.
 
-The visual system is an editorial research archive rather than a product-style landing page:
-
-- Times New Roman for English and Noto Serif SC for Chinese;
-- cold white, charcoal, and Prussian blue;
-- strict rules, asymmetric editorial grids, and no rounded card system;
-- EN by default, with a persistent EN/CN view switch;
-- pointer coordinates, a custom cursor, and restrained hover interactions.
+**Print CV** prints the current language using the public homepage content. It requires no separate résumé file.
+Keep the English HTML fallback and both dictionaries in `assets/app.js` in sync when editing the profile.
+The research titles link to stable article IDs in `research/index.html`. Each thumbnail opens a figure viewer
+with a full-resolution PNG link. Without JavaScript the thumbnails link directly to the PNGs.
 
 ## Local preview
 
@@ -32,15 +35,19 @@ Then open <http://localhost:4173>.
 Do not open `index.html` through a `file://` URL. Browsers do not resolve clean directory
 links to their `index.html` files in that mode, and native ES modules require an HTTP origin.
 
-Run the zero-dependency site checks before publishing:
+CSS and JavaScript URLs include a version derived from the file contents. Starting the
+preview refreshes these URLs. After editing styles or scripts in a running preview,
+refresh the versions and check the site before publishing:
 
 ```powershell
+npm run assets
 npm run check
 ```
 
 ## Shared heart counter
 
-The homepage heart uses `/api/heart`, a Vercel Function backed by Upstash Redis. It stores a
+When no database is configured, `npm run dev` keeps likes in memory until the preview server restarts.
+The deployed homepage uses `/api/heart`, a Vercel Function backed by Upstash Redis. It stores a
 global counter plus anonymous browser identifiers so one browser contributes at most once.
 
 Connect an Upstash Redis resource to the Vercel project through Marketplace Storage. The
@@ -59,14 +66,12 @@ to the repository.
 
 ## Structure
 
-- `index.html` — homepage
+- `index.html` and `assets/home.css` — academic homepage and print layout
 - `research/index.html` — selected research
 - `projects/index.html` — selected engineering and research systems
-- `notes/index.html` — notes archive
-- `notes/why-notes/index.html` — introductory note
 - `assets/styles.css` — editorial design system and responsive layout
 - `assets/app.js` — bilingual copy and isolated feature orchestration
-- `assets/js/` — core navigation, safe storage, reveal, pointer, terminal, heart, and contact modules
+- `assets/js/` — navigation, storage, scroll effects, likes, and contact dialogs
 - `assets/contact-qr/` — public-facing contact QR images
 - `api/heart.js` — shared heart-count API and anonymous duplicate prevention
 - `scripts/check-site.mjs` — syntax, link, manifest, page-structure, and translation checks

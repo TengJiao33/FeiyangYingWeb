@@ -5,260 +5,131 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Selected research by Feiyang Ying on semantic modeling, representation debiasing, and reliable language-model systems."
+      content="Selected research by Feiyang Ying on representation learning, decision support, and ordinal classification."
     />
-    <meta name="theme-color" content="#f2f3f4" />
+    <meta name="theme-color" content="#f8f9fb" />
     <title>Research — Feiyang Ying</title>
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-    <link rel="stylesheet" href="../assets/fonts/noto-serif-sc.css" />
+    <link rel="stylesheet" href="../assets/fonts/type.css?v=2e0cb0aae23e" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="../site.webmanifest" />
-    <link rel="stylesheet" href="../assets/styles.css" />
-    <script src="../assets/app.js" type="module"></script>
+    <link rel="stylesheet" href="../assets/styles.css?v=a3b6e098178d" />
+    <script src="../assets/app.js?v=bb719fc51efb" type="module"></script>
   </head>
   <body data-page="research">
-    <div class="cursor-tracker" data-cursor aria-hidden="true">
-      <span data-cursor-label></span>
-    </div>
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <aside class="folio-rail" aria-hidden="true">
-      <span class="folio-name">FEIYANG YING / 应飞扬</span>
-      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
-    </aside>
 
     <header class="site-header">
       <div class="header-inner">
-        <div class="header-language-control">
-          <span>LANGUAGE / 语言</span>
-          <div class="language-switch" role="group" aria-label="Language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <span>/</span>
-            <button type="button" data-language="cn" aria-pressed="false">CN</button>
-          </div>
-        </div>
         <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
-            <span>00</span><b data-copy="nav.home">Index</b>
+          <a href="../" data-nav="home" data-language-link>
+            <span data-copy="nav.home">Home</span>
           </a>
-          <a href="./" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
-            <span>01</span><b data-copy="nav.research">Research</b>
+          <a href="./" data-nav="research" data-language-link>
+            <span data-copy="nav.research">Research</span>
           </a>
-          <a href="../projects/" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
-            <span>02</span><b data-copy="nav.projects">Projects</b>
+          <a href="../projects/" data-nav="projects" data-language-link>
+            <span data-copy="nav.projects">Projects</span>
           </a>
-          <a href="../notes/" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
-            <span>03</span><b data-copy="nav.notes">Notes</b>
+          <a href="../#experience" data-nav="experience" data-language-link>
+            <span data-copy="nav.experience">Experience</span>
+          </a>
+          <a href="../#awards" data-nav="awards" data-language-link>
+            <span data-copy="nav.awards">Awards</span>
           </a>
         </nav>
+        <div class="language-switch" role="group" aria-label="Language / 语言">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="zh-CN" data-language="cn" aria-pressed="false">中文</button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="page-title editorial-shell">
-        <span class="page-title-number" aria-hidden="true">01</span>
-        <div data-reveal>
-          <p class="section-code" data-copy="research.kicker">Research archive / 01</p>
-          <h1 data-copy="research.title">Selected research.</h1>
-        </div>
-        <div class="page-title-copy" data-reveal>
-          <p data-copy="research.intro">
-            I study how text becomes representation, how unwanted signals enter that representation, and how
-            an intervention changes the decisions built on top.
+    <main class="editorial-shell research-list">
+      <h1 class="visually-hidden" data-copy="nav.research">Research</h1>
+      <article class="paper-entry" id="cross-platform">
+        <h2 class="paper-title latin-title">A representation-debiased multi-attribute decision-making framework: Mining cross-platform online reviews for consumer decision support</h2>
+        <a class="paper-thumb" href="../assets/publications/cross-platform-framework.png" target="_blank" rel="noreferrer">
+          <picture>
+            <source type="image/avif" srcset="../assets/publications/cross-platform-framework-512.avif 512w, ../assets/publications/cross-platform-framework-768.avif 768w" sizes="(max-width: 620px) 95vw, min(31vw, 416px)" />
+            <source type="image/webp" srcset="../assets/publications/cross-platform-framework-512.webp 512w, ../assets/publications/cross-platform-framework-768.webp 768w" sizes="(max-width: 620px) 95vw, min(31vw, 416px)" />
+            <img src="../assets/publications/cross-platform-framework.png" width="1518" height="1323" alt="Cross-platform product ranking framework" data-figure="figure.cross" decoding="async" />
+          </picture>
+        </a>
+        <div class="paper-info">
+          <p class="publication-authors latin-title">
+            <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+              <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+            </span>, Bo&nbsp;Deng, Jiahui&nbsp;Liu, Xianghui&nbsp;Lyu,
+            <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+            </span>, Jianqiang&nbsp;Wang, Xiaokang&nbsp;Wang
           </p>
-          <span data-copy="research.thread">
-            Semantic modeling · Representation analysis · LLM reliability
-          </span>
+          <p class="paper-status" data-copy="home.adveiStatus">Revision submitted to ADVEI</p>
         </div>
-      </section>
-
-      <section class="research-archive editorial-shell">
-        <article class="research-article" data-reveal data-cursor-text="R—01">
-          <header>
-            <span class="article-number">R—01</span>
-            <div>
-              <strong data-copy="research.oneStatus">Minor revision</strong>
-              <p data-copy="research.oneMeta">First author · IPM · 2026</p>
-            </div>
-          </header>
-          <div class="article-body">
-            <h2 class="latin-title">
-              Prospect trade-off comparison framework: Mining online reviews for consumer decision support
-            </h2>
-            <p class="publication-authors">
-              <strong>Feiyang Ying</strong><sup>1</sup>, Honggang Peng<sup>2,*</sup>,
-              Jianqiang Wang<sup>3</sup>, Xiaokang Wang<sup>4</sup>
-            </p>
-            <p data-copy="research.oneBody">
-              Online reviews rarely express one clean preference. This work extracts
-              aspect–opinion–sentiment structures with a QLoRA-adapted Qwen model, maps sentiment into a
-              continuous space, and models compensatory consumer trade-offs for decision support.
-            </p>
-            <ul class="method-line" aria-label="Methods and data">
-              <li>16,014 reviews</li>
-              <li>9 electric vehicles</li>
-              <li>3 platforms</li>
-              <li>QLoRA</li>
-              <li>Qwen-14B</li>
-            </ul>
-          </div>
-          <aside>
-            <span>Data</span>
-            <strong>16,014 reviews / 3 platforms</strong>
-            <span>Methods</span>
-            <strong>QLoRA · SiNet · PTOC</strong>
-          </aside>
-        </article>
-
-        <article class="research-article" data-reveal data-cursor-text="R—02">
-          <header>
-            <span class="article-number">R—02</span>
-            <div>
-              <strong data-copy="research.twoStatus">Under review</strong>
-              <p data-copy="research.twoMeta">First author · AEI · 2026</p>
-            </div>
-          </header>
-          <div class="article-body">
-            <h2 class="latin-title">
-              Mining cross-platform online reviews for consumer decision support: A representation-debiased
-              SAGE-TODIM framework
-            </h2>
-            <p class="publication-authors">
-              <strong>Feiyang Ying</strong><sup>1</sup>, Bo Deng<sup>1</sup>, Jiahui Liu<sup>2</sup>,
-              Xianghui Lyu<sup>2</sup>, Honggang Peng<sup>2,*</sup>, Jianqiang Wang<sup>3</sup>,
-              Xiaokang Wang<sup>4</sup>
-            </p>
-            <p data-copy="research.twoBody">
-              Platform bias is often handled after text has already been compressed into scalar scores. This
-              work probes representation-level platform signals, removes their linear directions with LEACE,
-              and aligns cross-platform semantics before ranking.
-            </p>
-            <ul class="method-line" aria-label="Methods and data">
-              <li>48,027 reviews</li>
-              <li>10 products</li>
-              <li>3 platforms</li>
-              <li>DeBERTa-v3</li>
-              <li>LEACE</li>
-              <li>SAGE-TODIM</li>
-            </ul>
-          </div>
-          <aside>
-            <span>Data</span>
-            <strong>48,027 reviews / 3 platforms</strong>
-            <span>Methods</span>
-            <strong>DeBERTa · LEACE · SAGE-TODIM</strong>
-          </aside>
-        </article>
-
-        <article class="research-article" data-reveal data-cursor-text="R—03">
-          <header>
-            <span class="article-number">R—03</span>
-            <div>
-              <strong data-copy="research.threeStatus">Ongoing</strong>
-              <p data-copy="research.threeMeta">National undergraduate innovation project</p>
-            </div>
-          </header>
-          <div class="article-body">
-            <h2 data-copy="research.threeTitle">
-              Data-driven decision support from cross-platform online reviews
-            </h2>
-            <p data-copy="research.threeBody">
-              I lead a project connecting the two research lines above: extracting decision-relevant meaning
-              from real reviews, then making representations more comparable across platforms.
-            </p>
-            <ul class="method-line" aria-label="Project facts">
-              <li data-copy="common.projectLead">Project lead</li>
-              <li>2025—2026</li>
-              <li>NLP × decision science</li>
-            </ul>
-          </div>
-          <aside>
-            <span>Role</span>
-            <strong>Project lead</strong>
-            <span>Period</span>
-            <strong>2025.12—2026.12</strong>
-          </aside>
-        </article>
-      </section>
-
-      <section class="question-section">
-        <div class="editorial-shell">
-          <header class="question-intro" data-reveal>
-            <p class="section-code" data-copy="research.questionsKicker">Current research interests</p>
-            <h2 data-copy="research.questionsTitle">Directions I am actively developing.</h2>
-            <p data-copy="research.questionsNote">
-              These topics extend my existing work in semantic modeling, representation intervention, and
-              open-source LLM tooling.
-            </p>
-          </header>
-          <div class="question-list">
-            <article data-reveal>
-              <span>Q—01</span>
-              <h3 data-copy="research.qOne">Representation analysis</h3>
-              <p data-copy="research.qOneBody">
-                Probe representations for platform, sentiment, and task signals; then measure what remains
-                after a controlled intervention.
-              </p>
-            </article>
-            <article data-reveal>
-              <span>Q—02</span>
-              <h3 data-copy="research.qTwo">Model editing & evaluation</h3>
-              <p data-copy="research.qTwoBody">
-                Evaluate knowledge edits for efficacy, locality, robustness, and consistency across devices
-                and model implementations.
-              </p>
-            </article>
-            <article data-reveal>
-              <span>Q—03</span>
-              <h3 data-copy="research.qThree">Reliable agent systems</h3>
-              <p data-copy="research.qThreeBody">
-                Test whether exchanged information improves receiver-conditioned reasoning under matched
-                budgets and explicit controls.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="public-note editorial-shell" data-reveal>
-        <div>
-          <p class="section-code" data-copy="common.publicLinks">Public links</p>
-          <h2 data-copy="research.publicTitle">
-            Manuscript links will appear when public versions are ready.
-          </h2>
-        </div>
-        <div>
-          <p data-copy="research.publicBody">
-            Status labels describe the current process; they do not imply acceptance. Code and preprints will
-            be linked only when they are ready for public use.
+        <p class="paper-summary" data-copy="research.crossBody">We remove signals that identify the review platform from text representations before using the reviews to rank products.</p>
+      </article>
+      <article class="paper-entry" id="ptoc">
+        <h2 class="paper-title latin-title">Prospect trade-off comparison framework: Mining online reviews for consumer decision support</h2>
+        <a class="paper-thumb" href="../assets/publications/ptoc-framework.png" target="_blank" rel="noreferrer">
+          <picture>
+            <source type="image/avif" srcset="../assets/publications/ptoc-framework-512.avif 512w, ../assets/publications/ptoc-framework-768.avif 768w" sizes="(max-width: 620px) 95vw, min(31vw, 416px)" />
+            <source type="image/webp" srcset="../assets/publications/ptoc-framework-512.webp 512w, ../assets/publications/ptoc-framework-768.webp 768w" sizes="(max-width: 620px) 95vw, min(31vw, 416px)" />
+            <img src="../assets/publications/ptoc-framework.png" width="1156" height="747" alt="PTOC consumer decision-support framework" data-figure="figure.ptoc" decoding="async" />
+          </picture>
+        </a>
+        <div class="paper-info">
+          <p class="publication-authors latin-title">
+            <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+              <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+            </span>,
+            <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+            </span>, Jianqiang&nbsp;Wang, Xiaokang&nbsp;Wang
           </p>
-          <a
-            href="https://github.com/TengJiao33"
-            target="_blank"
-            rel="noreferrer"
-            data-magnetic
-            data-cursor-text="OPEN"
-          >
-            <span data-copy="common.github">GitHub</span><i>↗</i>
-          </a>
+          <p class="paper-status" data-copy="home.ipmStatus">Revision submitted to IPM</p>
         </div>
-      </section>
+        <p class="paper-summary" data-copy="research.ptocBody">We extract what buyers like and dislike about each product feature, then model how they weigh competing preferences.</p>
+      </article>
+      <article class="paper-entry" id="qar">
+        <h2 class="paper-title latin-title">Quantile-Anchored Refinement and Balanced Cumulative Learning for Imbalanced Ordinal Classification</h2>
+        <a class="paper-thumb" href="../assets/publications/qar-mechanism.png" target="_blank" rel="noreferrer">
+          <img src="../assets/publications/qar-mechanism.png" width="1800" height="910" alt="How QAR preserves quantile decisions" data-figure="figure.qar" decoding="async" />
+        </a>
+        <div class="paper-info">
+          <p class="publication-authors latin-title">
+            <span class="first-author" tabindex="0"><strong>Feiyang&nbsp;Ying</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.18 6.57 7.27 1.01-5.27 5.1 1.27 7.21L12 18.06l-6.45 3.43 1.27-7.21-5.27-5.1 7.27-1.01Z"/></svg>
+              <span class="author-tooltip" data-copy="research.firstAuthor">First author</span>
+            </span>, Bo&nbsp;Deng, Xiaokang&nbsp;Wang, Jianqiang&nbsp;Wang,
+            <span class="corresponding-author" tabindex="0">Honggang&nbsp;Peng<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14a2 2 0 0 1 2 2v.3l-9 5.8-9-5.8V7a2 2 0 0 1 2-2ZM3 9.7l9 5.8 9-5.8v6.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              <span class="author-tooltip" data-copy="research.corresponding">Corresponding author</span>
+            </span>
+          </p>
+          <p class="paper-status">
+            <span data-copy="home.qarStatus">Submitted to Pattern Recognition</span>
+            <a href="https://github.com/TengJiao33/QAR" target="_blank" rel="noreferrer" data-copy="common.code">Code</a>
+          </p>
+        </div>
+        <p class="paper-summary" data-copy="research.qarBody">QAR adjusts the probabilities assigned to ordered grades without changing the prediction at a chosen quantile. We also train a model that gives rare grades as much weight as common ones.</p>
+      </article>
+      <article class="innovation" id="innovation">
+        <h2 data-copy="research.threeTitle">Data-driven decision support from cross-platform online reviews</h2>
+        <p data-copy="research.innovationBody">I led a national undergraduate project on extracting consumer preferences from reviews and comparing them across platforms.</p>
+      </article>
     </main>
 
-    <footer class="site-footer">
-      <div class="editorial-shell footer-inner">
-        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
-        <p data-copy="footer.note">Questions, evidence, systems.</p>
-        <a
-          href="https://github.com/TengJiao33"
-          target="_blank"
-          rel="noreferrer"
-          data-cursor-text="OPEN"
-        >
-          GitHub ↗
-        </a>
+    <dialog class="figure-viewer" aria-labelledby="figure-name">
+      <div class="figure-toolbar">
+        <span id="figure-name"></span>
+        <a target="_blank" rel="noreferrer" data-copy="figure.original">Original image</a>
+        <button type="button" aria-label="Close figure" autofocus>×</button>
       </div>
-    </footer>
+      <div class="figure-viewport">
+        <button type="button" aria-pressed="false" aria-label="Zoom into figure">
+          <img alt="" />
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

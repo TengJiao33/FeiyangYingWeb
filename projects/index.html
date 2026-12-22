@@ -7,262 +7,75 @@
       name="description"
       content="Engineering and research systems by Feiyang Ying, including AetherWeave, ArXiv Daily Digest, and local agent tooling."
     />
-    <meta name="theme-color" content="#f2f3f4" />
+    <meta name="theme-color" content="#f8f9fb" />
     <title>Projects — Feiyang Ying</title>
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-    <link rel="stylesheet" href="../assets/fonts/noto-serif-sc.css" />
+    <link rel="stylesheet" href="../assets/fonts/type.css?v=2e0cb0aae23e" />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="../site.webmanifest" />
-    <link rel="stylesheet" href="../assets/styles.css" />
-    <script src="../assets/app.js" type="module"></script>
+    <link rel="stylesheet" href="../assets/styles.css?v=a3b6e098178d" />
+    <script src="../assets/app.js?v=bb719fc51efb" type="module"></script>
   </head>
   <body data-page="projects">
-    <div class="cursor-tracker" data-cursor aria-hidden="true">
-      <span data-cursor-label></span>
-    </div>
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <aside class="folio-rail" aria-hidden="true">
-      <span class="folio-name">FEIYANG YING / 应飞扬</span>
-      <span data-copy="rail.issue">Archive No. 01 / 2026</span>
-    </aside>
 
     <header class="site-header">
       <div class="header-inner">
-        <div class="header-language-control">
-          <span>LANGUAGE / 语言</span>
-          <div class="language-switch" role="group" aria-label="Language">
-            <button type="button" data-language="en" aria-pressed="true">EN</button>
-            <span>/</span>
-            <button type="button" data-language="cn" aria-pressed="false">CN</button>
-          </div>
-        </div>
         <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="../" data-nav="home" data-language-link data-magnetic data-cursor-text="INDEX">
-            <span>00</span><b data-copy="nav.home">Index</b>
+          <a href="../" data-nav="home" data-language-link>
+            <span data-copy="nav.home">Home</span>
           </a>
-          <a href="../research/" data-nav="research" data-language-link data-magnetic data-cursor-text="READ">
-            <span>01</span><b data-copy="nav.research">Research</b>
+          <a href="../research/" data-nav="research" data-language-link>
+            <span data-copy="nav.research">Research</span>
           </a>
-          <a href="./" data-nav="projects" data-language-link data-magnetic data-cursor-text="VIEW">
-            <span>02</span><b data-copy="nav.projects">Projects</b>
+          <a href="./" data-nav="projects" data-language-link>
+            <span data-copy="nav.projects">Projects</span>
           </a>
-          <a href="../notes/" data-nav="notes" data-language-link data-magnetic data-cursor-text="READ">
-            <span>03</span><b data-copy="nav.notes">Notes</b>
+          <a href="../#experience" data-nav="experience" data-language-link>
+            <span data-copy="nav.experience">Experience</span>
+          </a>
+          <a href="../#awards" data-nav="awards" data-language-link>
+            <span data-copy="nav.awards">Awards</span>
           </a>
         </nav>
+        <div class="language-switch" role="group" aria-label="Language / 语言">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="zh-CN" data-language="cn" aria-pressed="false">中文</button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="page-title editorial-shell">
-        <span class="page-title-number" aria-hidden="true">02</span>
-        <div data-reveal>
-          <p class="section-code" data-copy="projects.kicker">Systems archive / 02</p>
-          <h1 data-copy="projects.title">Selected systems.</h1>
-        </div>
-        <div class="page-title-copy" data-reveal>
-          <p data-copy="projects.intro">
-            Research tools, data systems, and interactive projects. I care about explicit assumptions,
-            repeatable tests, and engineering that makes failure visible.
-          </p>
-          <span data-copy="projects.thread">Research tooling · Data systems · Interactive systems</span>
-        </div>
-      </section>
-
-      <section class="systems-archive editorial-shell">
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/ChemVellum"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—01</span>
-          <div class="system-title">
-            <p data-copy="projects.chemvellumType">Scientific writing system</p>
-            <h2 class="latin-title">ChemVellum</h2>
-          </div>
-          <p data-copy="projects.chemvellumBody">
-            An agent-facing chemistry-review system that connects literature discovery, full-text evidence,
-            citations, figures, and deterministic DOCX/PDF export in one inspected workflow.
-          </p>
-          <ul>
-            <li>Python</li>
-            <li>Agent skills</li>
-            <li>Literature</li>
-            <li>DOCX / PDF</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/AetherWeave"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—02</span>
-          <div class="system-title">
-            <p data-copy="projects.aetherType">Digital twin</p>
-            <h2 class="latin-title">AetherWeave</h2>
-          </div>
-          <p data-copy="projects.aetherBody">
-            A low-altitude economy AI digital-twin engine with real-time 3D visualization and scheduling for
-            more than 500 simulated drones.
-          </p>
-          <ul>
-            <li>React 19</li>
-            <li>TypeScript</li>
-            <li>Deck.gl</li>
-            <li>Flask</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/ArXiv_Daily_Digest"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—03</span>
-          <div class="system-title">
-            <p data-copy="projects.digestType">Literature workflow</p>
-            <h2 class="latin-title">ArXiv Daily Digest</h2>
-          </div>
-          <p data-copy="projects.digestBody">
-            An automated research digest and dashboard for tracking, enriching, and summarizing recent arXiv
-            papers around focused directions.
-          </p>
-          <ul>
-            <li>Automation</li>
-            <li>Dashboard</li>
-            <li>JavaScript</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/SkillOps"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—04</span>
-          <div class="system-title">
-            <p data-copy="projects.skillopsType">Agent tooling</p>
-            <h2 class="latin-title">SkillOps</h2>
-          </div>
-          <p data-copy="projects.skillopsBody">
-            A local-first workbench for authoring, evaluating, versioning, and hardening agent skills before
-            they enter real workflows.
-          </p>
-          <ul>
-            <li>TypeScript</li>
-            <li>Agent skills</li>
-            <li>Evaluation</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/LLM_Trend_Observer"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—05</span>
-          <div class="system-title">
-            <p data-copy="projects.trendType">Model intelligence</p>
-            <h2 class="latin-title">LLM Trend Observer</h2>
-          </div>
-          <p data-copy="projects.trendBody">
-            An automated tracker for model rankings and ecosystem changes across Hugging Face, OpenRouter,
-            LMSYS, and Artificial Analysis.
-          </p>
-          <ul>
-            <li>Python</li>
-            <li>Data collection</li>
-            <li>Monitoring</li>
-          </ul>
-          <i>↗</i>
-        </a>
-
-        <a
-          class="system-row"
-          href="https://github.com/TengJiao33/Cars_Scraper"
-          target="_blank"
-          rel="noreferrer"
-          data-reveal
-          data-cursor-text="OPEN"
-        >
-          <span class="system-number">S—06</span>
-          <div class="system-title">
-            <p data-copy="projects.carsType">Data pipeline</p>
-            <h2 class="latin-title">Cars Scraper</h2>
-          </div>
-          <p data-copy="projects.carsBody">
-            A Python collection pipeline for automotive user-generated content across major Chinese vertical
-            platforms, built for downstream review research.
-          </p>
-          <ul>
-            <li>Python</li>
-            <li>UGC data</li>
-            <li>ETL</li>
-          </ul>
-          <i>↗</i>
-        </a>
-      </section>
-
-      <section class="project-principle" data-reveal>
-        <div class="editorial-shell">
-          <p class="section-code" data-copy="projects.principleKicker">Implementation standard</p>
-          <blockquote data-copy="projects.principle">
-            Tests, reproducible setup, and documented failure cases are part of the project — not afterthoughts.
-          </blockquote>
-          <div>
-            <p data-copy="projects.principleBody">
-              Each listed system links to a public repository where its implementation and project history can
-              be inspected.
-            </p>
-            <a
-              href="https://github.com/TengJiao33"
-              target="_blank"
-              rel="noreferrer"
-              data-magnetic
-              data-cursor-text="OPEN"
-            >
-              <span data-copy="projects.all">All repositories</span><i>↗</i>
-            </a>
-          </div>
-        </div>
-      </section>
+    <main class="editorial-shell projects-list">
+      <h1 class="visually-hidden" data-copy="nav.projects">Projects</h1>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/QAR" target="_blank" rel="noreferrer">QAR</a></h2>
+        <p data-copy="projects.qarBody">Recalibrates predicted probabilities while keeping the model’s chosen prediction unchanged.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/ChemVellum" target="_blank" rel="noreferrer">ChemVellum</a></h2>
+        <p data-copy="projects.chemvellumBody">Helps AI agents trace claims in chemistry reviews back to their sources.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/AetherWeave" target="_blank" rel="noreferrer">AetherWeave</a></h2>
+        <p data-copy="projects.aetherBody">Simulates drone fleets and displays their routes and schedules in 3D.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/ArXiv_Daily_Digest" target="_blank" rel="noreferrer">ArXiv Daily Digest</a></h2>
+        <p data-copy="projects.digestBody">Tracks new arXiv papers on selected topics and compiles a daily digest.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/SkillOps" target="_blank" rel="noreferrer">SkillOps</a></h2>
+        <p data-copy="projects.skillopsBody">A local workspace for writing, testing and versioning agent skills.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/LLM_Trend_Observer" target="_blank" rel="noreferrer">LLM Trend Observer</a></h2>
+        <p data-copy="projects.trendBody">Tracks changes in model rankings across Hugging Face, OpenRouter, LMSYS and Artificial Analysis.</p>
+      </article>
+      <article class="project-entry">
+        <h2 class="latin-title"><a href="https://github.com/TengJiao33/Cars_Scraper" target="_blank" rel="noreferrer">Cars Scraper</a></h2>
+        <p data-copy="projects.carsBody">Collects car owners’ reviews from Chinese automotive websites for research.</p>
+      </article>
     </main>
-
-    <footer class="site-footer">
-      <div class="editorial-shell footer-inner">
-        <p>© <span data-current-year></span> Feiyang Ying / 应飞扬</p>
-        <p data-copy="footer.note">Questions, evidence, systems.</p>
-        <a
-          href="https://github.com/TengJiao33"
-          target="_blank"
-          rel="noreferrer"
-          data-cursor-text="OPEN"
-        >
-          GitHub ↗
-        </a>
-      </div>
-    </footer>
   </body>
 </html>

@@ -9,8 +9,6 @@ const pages = [
   "404.html",
   "research/index.html",
   "projects/index.html",
-  "notes/index.html",
-  "notes/why-notes/index.html",
 ];
 const errors = [];
 
@@ -46,13 +44,17 @@ for (const file of javascriptFiles) {
   for (const match of source.matchAll(/(?:from\s+|import\()\s*["']([^"']+)["']/g)) {
     const specifier = match[1];
     if (!specifier.startsWith(".")) continue;
-    const target = path.resolve(path.dirname(path.join(root, file)), specifier);
+    const target = path.resolve(path.dirname(path.join(root, file)), specifier.split(/[?#]/, 1)[0]);
     report(existsSync(target), file + ": missing module import " + specifier);
   }
 }
 
 const appSource = read("assets/app.js");
 const renderedCopyKeys = new Set();
+const fontCSS = read("assets/fonts/type.css");
+for (const [, font] of fontCSS.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+  validateLocalReference("assets/fonts/type.css", path.join(root, "assets/fonts"), font);
+}
 
 for (const page of pages) {
   const source = read(page);
@@ -70,12 +72,28 @@ for (const page of pages) {
     page + ": external font dependency is not allowed",
   );
 
-  for (const match of source.matchAll(/data-copy(?:-rich)?="([^"]+)"/g)) {
+  for (const match of source.matchAll(/data-(?:copy(?:-rich)?|figure)="([^"]+)"/g)) {
     renderedCopyKeys.add(match[1]);
+  }
+
+  if (page === "index.html") {
+    const marks = [...source.matchAll(/<img\s+src="(\.\/assets\/icons\/[^"]+)"/g)];
+    for (const [, file] of marks) {
+      report(file.endsWith(".svg"), "Expected an SVG contact mark: " + file);
+      if (file.endsWith(".svg") && existsSync(path.join(root, file))) {
+        report(!/<image\b|data:image/i.test(read(file)), file + ": embedded bitmap in a contact mark");
+      }
+    }
   }
 
   const pageKey = source.match(/<body[^>]*data-page="([^"]+)"/)?.[1];
   if (pageKey) {
+    const home = read("index.html");
+    for (const id of ["experience", "awards"]) {
+      const prefix = pageKey === "home" ? "" : "../";
+      report(source.includes('href="' + prefix + '#' + id + '"'), page + ": missing home link " + id);
+      report(home.includes('id="' + id + '"'), page + ": missing home section " + id);
+    }
     for (const prefix of ["title", "meta"]) {
       const key = prefix + "." + pageKey;
       const count = (appSource.match(new RegExp('"' + escapeRegex(key) + '"\\s*:', "g")) || []).length;
@@ -85,6 +103,10 @@ for (const page of pages) {
 
   for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     validateLocalReference(page, pageDirectory, match[1]);
+  }
+
+  for (const [, id] of source.matchAll(/href="\.\/research\/#([^"]+)"/g)) {
+    report(read("research/index.html").includes('id="' + id + '"'), page + ": missing research target " + id);
   }
 
   for (const match of source.matchAll(/\ssrcset="([^"]+)"/g)) {

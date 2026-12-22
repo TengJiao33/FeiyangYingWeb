@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "assets": "node scripts/version-assets.mjs",
+    "predev": "npm run assets",
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/check-site.mjs && node scripts/check-heart.mjs"
   }
