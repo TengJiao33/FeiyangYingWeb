@@ -40,38 +40,32 @@
   .profile { position: sticky; top: 82px; }
 }
 
-/* Keep the paper and tape motif in the profile column. */
+/* Upright portrait on the profile grid. */
 .profile-photo {
   position: relative;
   display: grid;
-  padding: 18px 0;
+  padding: 15px 0;
   place-items: center;
 }
 .hero-avatar {
-  position: relative;
   width: 136px;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   margin: 0;
   padding: 5px;
   background: white;
-  box-shadow: 0 4px 10px rgb(18 59 109 / 14%), 0 0 0 1px rgb(18 59 109 / 14%);
-  transform: rotate(-2deg);
+  box-shadow: 0 2px 6px rgb(18 59 109 / 8%), 0 0 0 1px var(--line-soft);
 }
-.hero-avatar::after {
-  position: absolute;
-  top: -6px;
-  left: 29%;
-  width: 42%;
-  height: 14px;
-  background: repeating-linear-gradient(90deg, #becad347 0 1px, transparent 1px 4px), #c0cbd4aa;
-  transform: rotate(4deg);
-  content: "";
+.hero-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
 }
-.hero-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .profile-heart {
   position: absolute;
-  right: 9px;
+  right: 6px;
   bottom: 9px;
   display: inline-flex;
   align-items: center;
@@ -317,9 +311,8 @@
     align-items: center;
     margin-bottom: 30px;
   }
-  .profile-photo { padding: 21px 0; }
-  .hero-avatar { width: 94px; padding: 4px; }
-  .hero-avatar::after { height: 12px; top: -4px; }
+  .profile-photo { padding: 16px 0 24px; }
+  .hero-avatar { width: 102px; padding: 4px; }
   .profile-heart { min-height: 30px; right: -4px; bottom: -5px; font-size: 13px; }
   .profile-heart::before { content: ""; position: absolute; inset: -7px -2px; }
   .profile-info h1 { margin: 0; }
@@ -339,8 +332,8 @@
 @media screen and (max-width: 620px) {
   .academic-index { padding-top: 20px; }
   .profile { grid-template-columns: 100px 1fr; gap: 7px 16px; margin-bottom: 27px; }
-  .profile-photo { padding: 17px 0 21px; }
-  .hero-avatar { width: 74px; }
+  .profile-photo { padding: 12px 0 24px; }
+  .hero-avatar { width: 80px; }
   .profile-info h1 { font-size: 20px; }
   .profile-info h1 span { font-size: 12px; }
   .profile-info .profile-school { font-size: 14px; margin-top: 9px; }
@@ -377,7 +370,7 @@
 
 @media screen and (max-width: 370px) {
   .profile { grid-template-columns: 76px 1fr; column-gap: 12px; }
-  .hero-avatar { width: 62px; }
+  .hero-avatar { width: 68px; }
   .contact-labels { gap: 8px; }
   .profile-links > :not([hidden], .on-paper) { font-size: 12px; gap: 4px; }
   .profile-links svg { width: 14px; }
