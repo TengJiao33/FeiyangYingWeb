@@ -17,7 +17,6 @@ The red 163 mark is a custom shorthand for the mail link. The Xiaohongshu wordma
 [Simple Icons 14.0.0](https://app.unpkg.com/simple-icons%4014.0.0/files/icons/xiaohongshu.svg)
 with a tighter viewBox and a red fill.
 
-**Print CV** prints the current language using the public homepage content. It requires no separate résumé file.
 Keep the English HTML fallback and both dictionaries in `assets/app.js` in sync when editing the profile.
 The research titles link to stable article IDs in `research/index.html`. Each thumbnail opens a figure viewer
 with a full-resolution PNG link. Without JavaScript the thumbnails link directly to the PNGs.

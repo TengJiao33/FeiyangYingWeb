@@ -34,7 +34,6 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
       "contact.qrCard": "QR contact card",
       "home.school": "Chongqing University",
       "home.degree": "Undergraduate in Data Science and Big Data Technology",
-      "home.print": "Print CV",
       "home.ipmStatus": "Revision submitted to IPM",
       "projects.qarBody": "Recalibrates predicted probabilities while keeping the model’s chosen prediction unchanged.",
       "home.innovation": "National Undergraduate Innovation Training Program",
@@ -110,7 +109,6 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
       "contact.qrCard": "二维码名片",
       "home.school": "重庆大学",
       "home.degree": "数据科学与大数据技术专业本科生",
-      "home.print": "打印简历",
       "home.ipmStatus": "IPM · 已提交修改稿",
       "projects.qarBody": "校准模型输出的概率，同时保留指定的预测结果。",
       "home.innovation": "国家级大学生创新训练项目",
@@ -180,11 +178,6 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
   }
 
   if (page === "home") {
-    const printCV = document.querySelector("[data-print-cv]");
-    if (printCV) {
-      printCV.hidden = false;
-      printCV.addEventListener("click", () => window.print());
-    }
     loadFeature("heart", () =>
       import("./js/heart.js?v=aaaf9d9024d5").then(({ initHeart }) =>
         safeInit("heart", () => initHeart({ getDictionary, subscribeLanguage })),

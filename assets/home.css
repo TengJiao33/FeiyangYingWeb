@@ -7,7 +7,7 @@
 }
 
 .academic-index :is(h1, h2, h3, p, ul) { margin: 0; }
-.academic-index a, .profile-links button {
+.academic-index a {
   color: var(--blue);
   cursor: pointer;
   text-underline-offset: 4px;
@@ -151,7 +151,7 @@
   font-size: 14.5px;
   font-weight: 500;
 }
-.profile-links :is(a, button):hover svg { color: currentColor; }
+.profile-links a:hover svg { color: currentColor; }
 .on-paper { display: none; }
 
 .contact-labels {
@@ -381,7 +381,7 @@
   html, body { background: white; }
   body[data-page="home"] { --shell: 100%; font-size: 10pt; min-width: 0; }
   .site-header, .scroll-progress, .profile-photo, .contact-labels, .profile-motto,
-  .profile-links button, .news, .paper-thumb, .figure-viewer,
+  .news, .paper-thumb, .figure-viewer,
   .contact-qr-modal { display: none !important; }
   .academic-index { display: block; padding: 0; }
   .profile-info h1 { margin: 0 0 3pt; font-size: 20pt; }
