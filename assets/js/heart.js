@@ -22,7 +22,7 @@ export const initHeart = ({ getDictionary, subscribeLanguage }) => {
     button.disabled = loading || unavailable;
     button.setAttribute("aria-busy", String(loading));
     button.setAttribute("aria-pressed", String(state.liked));
-    button.setAttribute("aria-label", [label, count.textContent].join(" · "));
+    button.setAttribute("aria-label", [label, count.textContent].join(", "));
     button.title = label;
   };
 

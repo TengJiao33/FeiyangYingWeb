@@ -36,8 +36,13 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
       "home.degree": "Undergraduate in Data Science and Big Data Technology",
       "home.ipmStatus": "Revision submitted to IPM",
       "projects.qarBody": "Recalibrates predicted probabilities while keeping the model’s chosen prediction unchanged.",
-      "home.innovation": "National Undergraduate Innovation Training Program",
-      "home.lead": "Project lead · Consumer decision support using reviews from multiple platforms",
+      "home.innovation": "Project Lead, National Undergraduate Innovation Training Program",
+      "home.experience": "Research Experience",
+      "home.researchRole": "Undergraduate researcher advised by Honggang Peng",
+      "home.topic": "I combined NLP and multi-criteria decision making to study how consumers weigh product features in reviews across shopping platforms.",
+      "home.education": "Education",
+      "home.years": "2024–2028 (expected)",
+      "home.beng": "B.Eng. in Data Science and Big Data Technology",
       "home.outstanding": "Excellent at final review, National Undergraduate Innovation Training Program",
       "home.computing": "First Prize, Chinese Collegiate Computing Competition (Chongqing)",
       "home.scholarship": "National Scholarship",
@@ -109,10 +114,15 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
       "contact.qrCard": "二维码名片",
       "home.school": "重庆大学",
       "home.degree": "数据科学与大数据技术专业本科生",
-      "home.ipmStatus": "IPM · 已提交修改稿",
+      "home.ipmStatus": "已向 IPM 提交修改稿",
       "projects.qarBody": "校准模型输出的概率，同时保留指定的预测结果。",
-      "home.innovation": "国家级大学生创新训练项目",
-      "home.lead": "项目负责人 · 跨电商平台在线评论数据驱动的消费者决策支持研究",
+      "home.innovation": "国家级大学生创新训练项目负责人",
+      "home.experience": "科研经历",
+      "home.researchRole": "本科期间在彭宏刚老师指导下开展研究",
+      "home.topic": "我用自然语言处理和多准则决策方法分析不同平台的商品评论，研究消费者如何权衡产品的各项属性。",
+      "home.education": "教育经历",
+      "home.years": "2024–2028（预计）",
+      "home.beng": "数据科学与大数据技术专业，工学学士在读",
       "home.outstanding": "国家级大学生创新训练项目结题获评优秀",
       "home.computing": "中国大学生计算机设计大赛重庆市赛一等奖",
       "home.scholarship": "国家奖学金",
@@ -145,7 +155,7 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
       "figure.ptoc": "PTOC 消费决策支持框架",
       "home.newsScholarship": "获得 <strong class=\"news-focus\">国家奖学金</strong>！",
       "home.newsEnglish": "获全国大学生英语竞赛<strong class=\"news-focus\">一等奖</strong>！",
-      "home.adveiStatus": "ADVEI · 已提交修改稿",
+      "home.adveiStatus": "已向 ADVEI 提交修改稿",
       "home.qarStatus": "已投稿至 Pattern Recognition",
       "research.qarBody": "QAR 在调整各等级的概率时，保持指定分位数对应的预测等级不变。我们还训练了一个模型，让样本稀少的等级和常见等级在训练中拥有相同的权重。",
       "figure.qar": "QAR 保持分位数决策的原理",
@@ -179,12 +189,12 @@ import { createSafeStorage, safeInit } from "./js/utils.js?v=e6aa300426d8";
 
   if (page === "home") {
     loadFeature("heart", () =>
-      import("./js/heart.js?v=aaaf9d9024d5").then(({ initHeart }) =>
+      import("./js/heart.js?v=f3d8134b18d4").then(({ initHeart }) =>
         safeInit("heart", () => initHeart({ getDictionary, subscribeLanguage })),
       ),
     );
     loadFeature("contact", () =>
-      import("./js/contact.js?v=a2f8c8a3b962").then(({ initContact }) =>
+      import("./js/contact.js?v=d933b50182f7").then(({ initContact }) =>
         safeInit("contact", () =>
           initContact({ body, getDictionary, subscribeLanguage, reduceMotion }),
         ),

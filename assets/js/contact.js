@@ -15,7 +15,7 @@ export const initContact = ({ body, getDictionary, subscribeLanguage, reduceMoti
         "aria-label",
         `${platform}: ${trigger.dataset.contactAccount}. ${dictionary["contact.qrOpen"]}`,
       );
-      trigger.dataset.tooltip = `${platform} · ${dictionary["contact.qrTooltip"]}`;
+      trigger.dataset.tooltip = `${platform} — ${dictionary["contact.qrTooltip"]}`;
     });
 
     contactQrModal

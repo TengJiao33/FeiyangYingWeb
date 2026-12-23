@@ -212,10 +212,24 @@
   grid-template-columns: 1.2em minmax(0, 1fr);
   text-wrap: pretty;
 }
-.news-emoji {
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: .98em;
-  line-height: 1;
+.index-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.index-icon .sky { fill: #cde4fa; }
+.index-icon .gold { fill: #ffd27a; }
+.news-list .index-icon {
+  width: 1.12em;
+  height: 1.12em;
+  align-self: start;
+  margin-top: .18em;
+  stroke-width: 1.85;
 }
 .news-list time {
   color: var(--ink-soft);
@@ -227,9 +241,8 @@
 .index-heading {
   position: relative;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  align-items: center;
+  gap: 9px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 8px;
 }
@@ -351,7 +364,8 @@
   .paper-label img { width: 21px; height: 21px; }
   .profile-intro h2 { font-size: 22px; text-wrap: pretty; }
   .profile-intro p, :lang(zh) .profile-intro p { margin-top: 10px; font-size: 15.5px; }
-  .index-heading { padding-bottom: 9px; }
+  .index-heading { gap: 7px; padding-bottom: 9px; }
+  .index-heading .index-icon { width: 21px; height: 21px; }
   .index-heading h2 { font-size: 19px; }
   .news-list { font-size: 14px; }
   .news-list li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 7px; }
@@ -387,7 +401,7 @@
   .profile-info h1 { margin: 0 0 3pt; font-size: 20pt; }
   .profile-info svg { display: none; }
   .profile-info :is(.profile-school, .profile-degree) { display: inline; font-size: 10pt; }
-  .profile-info .profile-school::after { content: " · "; }
+  .profile-info .profile-school { margin-inline-end: 8pt; }
   .profile-links { margin: 0 0 9pt; gap: 18pt; }
   .profile-links > a, .profile-links > a:not([hidden], .on-paper) {
     display: inline-flex;
@@ -399,7 +413,7 @@
   .profile-links svg, .profile-links img { width: 11pt; height: 11pt; }
   .profile-content section + section { margin-top: 10pt; }
   .index-heading { padding-bottom: 3pt; }
-  .index-heading::after { display: none; }
+  .index-heading::after, .index-icon, section[aria-labelledby="just-for-fun"] { display: none; }
   .index-heading h2 { font-size: 13pt; }
   .profile-intro h2 { display: none; }
   .profile-content h3:not(.paper-title), .paper-entry .paper-title { font-size: 10.5pt; }
