@@ -89,7 +89,7 @@ for (const page of pages) {
   const pageKey = source.match(/<body[^>]*data-page="([^"]+)"/)?.[1];
   if (pageKey) {
     const home = read("index.html");
-    for (const id of ["experience", "awards"]) {
+    for (const id of ["experience", "education", "awards"]) {
       const prefix = pageKey === "home" ? "" : "../";
       report(source.includes('href="' + prefix + '#' + id + '"'), page + ": missing home link " + id);
       report(home.includes('id="' + id + '"'), page + ": missing home section " + id);
